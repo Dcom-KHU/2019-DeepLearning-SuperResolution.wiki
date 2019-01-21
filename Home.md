@@ -5,6 +5,15 @@ Welcome to the 2019-DeepLearning Super-Resolution wiki!
 - [[VDSR]]  (2019. 01. 21.)
 
 ## Plan
-Meeting 2 Days per week, Monday and wednesday.
-On Monday, Paper review. 
-On Wednesday, Code review.
+### Study
+Meeting 2 Days per week, Monday and wednesday.  
+On Monday, Paper review.   
+On Wednesday, Code review.   
+
+### Challenge
+SR Challenge
+Dataset: SET 5, SET 10, (Additional)
+Part : x2, x3, x4 Average
+Evaluation Index : PSNR, SSIM
+Prize : 1st, 2nd, 3th
+
