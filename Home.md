@@ -11,9 +11,8 @@ On Monday, Paper review.
 On Wednesday, Code review.   
 
 ### Challenge
-SR Challenge
-Dataset: SET 5, SET 10, (Additional)
-Part : x2, x3, x4 Average
-Evaluation Index : PSNR, SSIM
-Prize : 1st, 2nd, 3th
+Dataset: SET 5, SET 10, (Additional)   
+Part : x2, x3, x4 Average   
+Evaluation Index : PSNR, SSIM   
+Prize : 1st, 2nd, 3th   
 
