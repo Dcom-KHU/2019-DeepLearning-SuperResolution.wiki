@@ -24,8 +24,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 (윤준현)
 
 ## 3. Convolutional Neural Networks for Super-Resolution 
--- 사진 Fig3
-
+![Fig3](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/Fig3.png)
 ### 3.1 Formulation
 
 - 과정: 패치 추출 및 표현 -> Non-linear mapping -> 복원
@@ -37,7 +36,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
  3. 복원: F(Y) = W3 ∗ F2(Y) + B3
 
 ### 3.2 Relationship to Sparse-Coding-Based Methods
--- 사진 sparse_coding
+![sparse_coding](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/sparse_coding.png)
 - X = Da (D=dictionary)
 - D와 a는 비지도학습으로 컴퓨터가 자동으로 알아냄
 - 알아내는 법 중 하나: a를 고정한 후 D을 추정, D를 고정하고 a를 추정 작업을 반복하며 둘이 가까워질때까지 반복
@@ -53,13 +52,13 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 	* f: Convolution filter의 사이즈
 
 ### 3.3 Loss Function
--- 사진 MSELoss
+![MSELoss](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/MSELoss.png)
 - MSE Loss를 이용한다. PSNR 계산 시 좋은 성능을 보였다. 
--- 사진 PSNR
+![PSNR](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/PSNR.png)
  * PSNR이란? 
     주로 영상 또는 동영상 손실 압축에서 화질 손실 정보를 평가할때 사용된다.
     최대 신호 대 잡음비는 신호의 전력에 대한 고려 없이 평균 제곱 오차(MSE)를 이용해서 계산 할 수 있다.
-    단위는 db이며, **손실이 적을수록 높은 값을 가진다**.
+    단위는 db이며, **손실이 적을수록 높은 값을 가진다**(분모에 MSE).
 
 ## Experiments 
 (배준기)
