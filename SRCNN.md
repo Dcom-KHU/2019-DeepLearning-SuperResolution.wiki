@@ -116,4 +116,17 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 
 ## Conclusion
-(정준현)
+
+- CNN을 이용하여 Single image에 대해서 Super Resolution하는 approach이다.
+
+- Sparse-coding-based와 원리는 비슷하지만 더 나은점이 아래와 같이 존재한다.<br>
+
+1. Low resolution 이미지와 high resolution image 사이의 mapping function을 end-to-end로 학습<br>
+
+2. Sparse-coding based SR이 필요로 했던 복잡한 optimization과 pre/post processing을 많이 줄였다.
+
+- 가벼운 모델 structure를 가지고 기존의 SR methods 대비 SOTA를 이룩했다.
+
+- Filter size, filter 개수를 조절, upscaling factor를 다르게하는 등의 여러 가지 training strategy를 적용하면 성능을 더 높일 수 있을 것이라고 예상된다.
+
+- Image de-blurring, SR+denoising과같은 분야에서도 SRCNN을 이용할 수 있다.
