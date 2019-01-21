@@ -30,13 +30,14 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 * [Image prior](https://dsp.stackexchange.com/questions/30875/what-is-an-image-prior)에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example-based method가 가장 성능이 좋다고 발표했다.
   * 1.[prediction model](https://searchenterpriseai.techtarget.com/definition/predictive-modeling) : 데이터 마이닝 및  확률을 통해 결과를 예측 하는 프로세스 
   * 2.[edge-based method](https://en.wikipedia.org/wiki/Edge_detection) : 이미지 밝기가 급격하게 변하는 점(edge)들을 통해 이미지를 인식하는 방법
-  * 3.[Image statistical method]() : 
+  * 3.Image statistical method]
   * 4.patch based method(example-based method)  
 * example-based method
   * Internal example-based method : [Self-Similarity](https://en.wikipedia.org/wiki/Self-similarity) 특성을 이용하고, 입력 이미지로부터 모범 패치를 생성한다.
   * external example-based method : 외부의 데이터 셋으로부터 저해상도, 고해상도 패치를 통해 mapping을 학습한다.
   * 위 연구들은 저, 고해상도 패치들을 연관시키기 위해 어떻게 compact dictionary 또는 [manifold](https://rosinality.github.io/2017/04/%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%EB%A7%81%EA%B3%BC-%EB%A7%A4%EB%8B%88%ED%8F%B4%EB%93%9C/) 공간을 학습하는지, 표현 체계가 그 공간에서 어떻게 수행될 수 있는지에 따라 다양하다.
-  * ![manifold](http://res.cloudinary.com/rosinality/image/upload/v1492734059/clustering/cluster5.png)manifold : 유사한 점들이 이루는 클러스터 혹은 그룹을 의미
+![manifold](http://res.cloudinary.com/rosinality/image/upload/v1492734059/clustering/cluster5.png)
+  * manifold : 유사한 점들이 이루는 클러스터 혹은 그룹을 의미
   * 프리만의 연구에서 dictionary는 저, 고해상도 패치의 쌍으로 표현. 입력 패치의 NN(nearest neighbour)는 저해상도 공간에서 찾을 수 있고 이에 일치하는 고해상도 패치는 재구성에 사용
   * Yang의 연구에서 위의 NN을 sparse-coding으로 진보시킴
   * mapping function : mapping 속도와 정확도를 향상시키기 위해 제안
@@ -49,12 +50,12 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 ### 2.2 CNN
 * SRCNN에 사용된 CNN의 특징
   * 강력한 GPU를 통한 효율적인 트레이닝 구현
-  * ReLU의 사용
+  * ReLu의 사용
   * 트레이닝을 위한 데이터 셋의 쉬운 접근
 ### 2.3 Deep learning for Image Restoration
 * SRCNN과 연관이 깊은 CNN은 natural image denoising과 removing noisy pattern에 적용되었다.
 * 이 논문에서 제안된 SRCNN은 end-to-end mapping을 최적화하며 성능 또한 우수하다.
-  ** end-to-end learning : 기존의 학습에 필요한 여러 과정을 생략하고 방대한 데이터를 통하여 학습시켜 결과를 도출하는 것 ![end-to-end](https://user-images.githubusercontent.com/30404630/51465175-b0d67000-1daa-11e9-83b9-69c222cab38f.png)
+  * end-to-end learning : 기존의 학습에 필요한 여러 과정을 생략하고 방대한 데이터를 통하여 학습시켜 결과를 도출하는 것 ![end-to-end](https://user-images.githubusercontent.com/30404630/51465175-b0d67000-1daa-11e9-83b9-69c222cab38f.png)
 
 ### 3.1 Formulation
 ![구조](https://image.slidesharecdn.com/pr12imagesuper-resolutionusingdeepconvolutionalnetworks-170424004350/95/pr12-image-super-resolution-using-deep-convolutional-networks-8-638.jpg?cb=1492995163)
