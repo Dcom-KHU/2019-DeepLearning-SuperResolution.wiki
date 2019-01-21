@@ -172,24 +172,27 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - SRCNN is always a trade-off between performance and speed
 - fastest network in SRCNN is still achieves better performance than the next state-of-the-art method
 
-## 4.5 Experiments on Color Channels
+### 4.5 Experiments on Color Channels
 - if super-resolution performance can be improved if we jointly consider all three channels in the process.
 - SRCNN is flexible to accept more channels without altering the learning mechanism and network design.
 - Transformed the color images into the YCbCr space. (SR algorithm only applied on the Y channel)
 
-### Implementation details
+#### Implementation details
 - Training Set: 91-image dataset
 - Test Set: Set5
 - Network Setting: c=3(input), f1=9, f2=1, f3=5, n1=64, n2=32, upscaling factor=3
-### Comparisions
+#### Comparisions
 - Y only: a single-channel network trained only on the luminance channel. The Cb, Cr channels are upscaled using bicubic interpolation
 - YCbCr: training is performed on the three channels of the YCbCr space
 - Y pre-train: only use the MSE of the Y channel as the loss to pre-train the network(to guarantee the performance on the Y channel), then employ the MSE of all channels to fine-tune the parameters
 - CbCr pre-train: use the MSE of the Cb, Cr channels as the loss to pre-train the network, then fine-tune the parameters on all channels.
 - RGB: training is performed on the three channels of the RGB space
 
-
-
+(1) If we directly train on the YCbCr channels, the results are even worse than that of bicubic interpolation The training falls into a bad local minimum, due to the inherently different characteristics of the Y and Cb, Cr channels.
+(2) If we pre-train on the Y or Cb, Cr channels, the performance finally improves, but is still not better than "Y only" on the color image. This suggests that the Cb, Cr channels could decrease the performance of the Y channel when training is performed in a unified network.
+(3) We observe that the Cb, Cr channels have higher PSNR values for "Y pre-train" than for "CbCr pre-train". The reason lies on the differences between the Cb, Cr channels and the Y channel. the number of activated filters represents that the algorithm is biased to the Y channel.
+(4) Training on the RGB channels achieves the best result on the color image. the RGB channels exhibit high cross-correlation among each other.
+(5) The improvement compared with the single-channel network is not that significant. This indicates that the Cb, Cr channels barely help in improving the performance.
 ## Further Analyses 
 (윤영빈, 이규태)
 ### 5.1 Learned Filters for Super-resolution
