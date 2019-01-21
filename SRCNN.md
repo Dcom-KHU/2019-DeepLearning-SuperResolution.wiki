@@ -36,7 +36,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
   * Internal example-based method : [Self-Similarity](https://en.wikipedia.org/wiki/Self-similarity) 특성을 이용하고, 입력 이미지로부터 모범 패치를 생성한다.
   * external example-based method : 외부의 데이터 셋으로부터 저해상도, 고해상도 패치를 통해 mapping을 학습한다.
   * 위 연구들은 저, 고해상도 패치들을 연관시키기 위해 어떻게 compact dictionary 또는 [manifold](https://rosinality.github.io/2017/04/%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%EB%A7%81%EA%B3%BC-%EB%A7%A4%EB%8B%88%ED%8F%B4%EB%93%9C/) 공간을 학습하는지, 표현 체계가 그 공간에서 어떻게 수행될 수 있는지에 따라 다양하다.
-  *  **![manifold](http://res.cloudinary.com/rosinality/image/upload/v1492734059/clustering/cluster5.png) : 유사한 점들이 이루는 클러스터 혹은 그룹을 의미
+  * ![manifold](http://res.cloudinary.com/rosinality/image/upload/v1492734059/clustering/cluster5.png)manifold : 유사한 점들이 이루는 클러스터 혹은 그룹을 의미
   * 프리만의 연구에서 dictionary는 저, 고해상도 패치의 쌍으로 표현. 입력 패치의 NN(nearest neighbour)는 저해상도 공간에서 찾을 수 있고 이에 일치하는 고해상도 패치는 재구성에 사용
   * Yang의 연구에서 위의 NN을 sparse-coding으로 진보시킴
   * mapping function : mapping 속도와 정확도를 향상시키기 위해 제안
@@ -54,7 +54,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 ### 2.3 Deep learning for Image Restoration
 * SRCNN과 연관이 깊은 CNN은 natural image denoising과 removing noisy pattern에 적용되었다.
 * 이 논문에서 제안된 SRCNN은 end-to-end mapping을 최적화하며 성능 또한 우수하다.
-  ** end-to-end learning : 기존의 학습에 필요한 여러 과정을 생략하고 방대한 데이터를 통하여 학습시켜 결과를 도출하는 것 !(https://user-images.githubusercontent.com/30404630/51465175-b0d67000-1daa-11e9-83b9-69c222cab38f.png)
+  ** end-to-end learning : 기존의 학습에 필요한 여러 과정을 생략하고 방대한 데이터를 통하여 학습시켜 결과를 도출하는 것 ![end-to-end](https://user-images.githubusercontent.com/30404630/51465175-b0d67000-1daa-11e9-83b9-69c222cab38f.png)
 
 ### 3.1 Formulation
 ![구조](https://image.slidesharecdn.com/pr12imagesuper-resolutionusingdeepconvolutionalnetworks-170424004350/95/pr12-image-super-resolution-using-deep-convolutional-networks-8-638.jpg?cb=1492995163)
