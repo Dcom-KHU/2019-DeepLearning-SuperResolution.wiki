@@ -10,6 +10,8 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - sparse coding based기법은 SR problem을 해결하는 대표적인 방법중 하나임.
 - 이는 이미지에서 찾을 수 있는 적은 feature만으로 필요한 정보를 찾아내는 방식이다.
 - convolution layer에서 patch들을 잘라냄 -> low-resolution dictionary로 전달됨 -> sparse coefficient를 찾아 high-resolution dictionary로 넘김 -> 고해상도 패치들을 재구성해서 결과를 얻음
+
+
 ![sparse?](https://t1.daumcdn.net/cfile/tistory/99BE5F3359F6D0932F)
 - [sparse coding?](http://www.navisphere.net/4127/ufldl-tutorial-18-unsupervised-learning-sparse-coding/) 
 - [spase dictionary learning](https://bskyvision.com/177)
