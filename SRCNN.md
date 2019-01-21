@@ -31,7 +31,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 ### 2.3 Deep learning for Image Restoration
 ## 3. Convolutional Neural Networks for Super-Resolution 
-![Fig3](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/Fig3.png)
+![Fig3](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/Fig3.png)
 ### 3.1 Formulation
 
 - 과정: 패치 추출 및 표현 -> Non-linear mapping -> 복원
@@ -43,7 +43,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
  3. 복원: F(Y) = W3 ∗ F2(Y) + B3
 
 ### 3.2 Relationship to Sparse-Coding-Based Methods
-![sparse_coding](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/sparse_coding.png)
+![sparse_coding](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/sparse_coding.png)
 - X = Da (D=dictionary)
 - D와 a는 비지도학습으로 컴퓨터가 자동으로 알아냄
 - 알아내는 법 중 하나: a를 고정한 후 D을 추정, D를 고정하고 a를 추정 작업을 반복하며 둘이 가까워질때까지 반복
@@ -59,9 +59,9 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 	* f: Convolution filter의 사이즈
 
 ### 3.3 Loss Function
-![MSELoss](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/MSELoss.png)
+![MSELoss](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/MSELoss.png)
 - MSE Loss를 이용한다. PSNR 계산 시 좋은 성능을 보였다. 
-![PSNR](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/PSNR.png)
+![PSNR](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/PSNR.png)
  * PSNR이란? 
     주로 영상 또는 동영상 손실 압축에서 화질 손실 정보를 평가할때 사용된다.
     최대 신호 대 잡음비는 신호의 전력에 대한 고려 없이 평균 제곱 오차(MSE)를 이용해서 계산 할 수 있다.
