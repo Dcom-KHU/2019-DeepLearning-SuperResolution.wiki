@@ -28,20 +28,31 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 ## 2. Relate Work 
 ### 2.1 Image Super-Resolution
 * [Image prior](https://dsp.stackexchange.com/questions/30875/what-is-an-image-prior)에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example-based method가 가장 성능이 좋다고 발표했다.
-  * 1.prediction model
-  * 2.edge-based method
-  * 3.Image statistical method
-  * 4.patch based method(example-based method) 
-* example-based method
-  * Internal example-based method :  
-  * external example-based method :
+  * 1.[prediction model]()
+  * 2.[edge-based method]() : 
+  * 3.[Image statistical method]() : 
+  * 4.patch based method(example-based method)  
+* [example-based method]()
+  * Internal example-based method : Self-Similarity 특성을 이용하고, 입력 이미지로부터 모범 패치를 생성한다.
+  * external example-based method : 외부의 데이터 셋으로부터 저해상도, 고해상도 패치를 통해 mapping을 학습한다.
+  * 위 연구들은 저, 고해상도 패치들을 연관시키기 위해 어떻게 compact dictionary 또는 [manifold](https://rosinality.github.io/2017/04/%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%EB%A7%81%EA%B3%BC-%EB%A7%A4%EB%8B%88%ED%8F%B4%EB%93%9C/) 공간을 학습하는지, 표현 체계가 그 공간에서 어떻게 수행될 수 있는지에 따라 다양하다.
+  * 프리만의 연구에서 dictionary는 저, 고해상도 패치의 쌍으로 표현. 입력 패치의 NN(nearest neighbour)는 저해상도 공간에서 찾을 수 있고 이에 일치하는 고해상도 패치는 재구성에 사용
+  * Yang의 연구에서 위의 NN을 sparse-coding으로 진보시킴
+  * mapping function : mapping 속도와 정확도를 향상시키기 위해 제안
+    * kernel regression
+    * simple function
+    * random forest
+    * anchored neighborhood regression
+  * 대다수의 SR 알고리즘들은 gray-scale 또는 단일 채널 이미지 SR에 초점을 둔다.(SR은 휘도 채널에만 적용)
+  * 동시에 모든 채널을 super-resolve하는 시도 또한 있음
 ### 2.2 CNN
 * SRCNN에 사용된 CNN의 특징
   * 강력한 GPU를 통한 효율적인 트레이닝 구현
   * ReLU의 사용
   * 트레이닝을 위한 데이터 셋의 쉬운 접근
 ### 2.3 Deep learning for Image Restoration
-* MLP(Multi-Layer-Perception)
+* SRCNN과 연관이 깊은 CNN은 natural image denoising과 removing noisy pattern에 적용되었다.
+* 이 논문에서 제안된 SRCNN은 [end-to-end mapping]()을 최적화하며 성능 또한 우수하다.
 ## 3. Convolutional Neural Networks for Super-Resolution 
 ![Fig3](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/Fig3.png)
 ### 3.1 Formulation
