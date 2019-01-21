@@ -21,8 +21,15 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - 모델은 저해상도와 고해상도 이미지 사이의 매핑을 직접 학습하며, 최적화 이외의 전/후처리는 거의 하지 않는다.
 
 ## 2. Relate Work 
-(윤준현)
+### 2.1 Image Super-Resolution
+-Image prior에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example based 방법이 가장 성능이 좋았다.
+- 1. prediction model
+- 2. edge-based method
+- 3. Image statistical method
+- 4. patch based method(example-based method) 
+### 2.2 CNN
 
+### 2.3 Deep learning for Image Restoration
 ## 3. Convolutional Neural Networks for Super-Resolution 
 ![Fig3](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/Fig3.png)
 ### 3.1 Formulation
