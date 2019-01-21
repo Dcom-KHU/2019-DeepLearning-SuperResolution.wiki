@@ -73,6 +73,29 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 ## Further Analyses 
 (윤영빈, 이규태)
+### 5.1 Learned Filters for Super-resolution
+- 트레이닝 과정에서 각각의 필터들은 각자만의 역할(함수)를 특화시키는 쪽으로 학습했다.
+- 어떤 필터는 라플라스변환을 사용하고, 어떤 필터는 가우시안함수를, 어떤 필터는 모서리를 서로다른 방향에서 감지하거나, 어떤 필터는 질감을 추출해내는 등의 식이다.
+- 또한 필터들 중 일부는 '죽은'필터가 되었는데, 이는 거의 0에 가까운 가중치를 가지게 되었기 때문이다.
+- 하지만 충분히 긴 트레이닝 시간이 주어진다면 이러한 죽은 필터들의 패턴도 드러날 수 있다.
+
+### 5.2 Learning Super-resolution from ImageNet
+- 더 크고 많은 이미지를 사용해 학습하면 같은 모델이라도 더 높은 성능을 얻을 수 있다.
+![이미지넷으로 학습한 경우](https://image.slidesharecdn.com/pr12imagesuper-resolutionusingdeepconvolutionalnetworks-170424004350/95/pr12-image-super-resolution-using-deep-convolutional-networks-10-638.jpg?cb=1492995163)
+
+### 5.3 Filter Number
+- 필터 수가 많을수록 고해상도 복원률은 높게 나타나지만, 더 빠른 속도로 복원하기를 원한다면 필터 수를 줄이는 것이 좋다.
+- 하지만 두 경우 모두 기존의 SR problem을 해결하는 방법들보다 높은 효율을 보인다.
+![필터 수에 따른 PSNR](https://image.slidesharecdn.com/pr12imagesuper-resolutionusingdeepconvolutionalnetworks-170424004350/95/pr12-image-super-resolution-using-deep-convolutional-networks-11-638.jpg?cb=1492995163)
+
+### 5.4 Filter Size
+- 필터의 크기가 클수록 주어진 이미지에서 파악할 수 있는 구조적 정보가 많으므로, 더 높은 성능을 보인다.
+- 그러나 필터의 크기가 클수록 결과를 얻기 위해 패치들을 배치하는 속도는 낮아진다
+![필터 사이즈에 따른 결과](https://image.slidesharecdn.com/pr12imagesuper-resolutionusingdeepconvolutionalnetworks-170424004350/95/pr12-image-super-resolution-using-deep-convolutional-networks-12-638.jpg?cb=1492995163)
+
+
+- ->모델의 구성은 성능과 속도를 모두 고려한 절충안이 되어야 한다
+
 
 ## Conclusion
 (정준현)
