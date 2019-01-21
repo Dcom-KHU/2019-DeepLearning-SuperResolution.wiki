@@ -46,6 +46,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 ## 3. Convolutional Neural Networks for Super-Resolution 
 ![Fig3](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/Fig3.png)
 ### 3.1 Formulation
+![구조](https://image.slidesharecdn.com/pr12imagesuper-resolutionusingdeepconvolutionalnetworks-170424004350/95/pr12-image-super-resolution-using-deep-convolutional-networks-8-638.jpg?cb=1492995163)
 
 - 과정: 패치 추출 및 표현 -> Non-linear mapping -> 복원
 
