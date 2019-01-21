@@ -20,6 +20,12 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - 더 큰 데이더셋과 깊은 모델을 사용할 경우 고해상도 복원률을 높일 수 있다.
 - 모델은 저해상도와 고해상도 이미지 사이의 매핑을 직접 학습하며, 최적화 이외의 전/후처리는 거의 하지 않는다.
 
+
+### PSNR
+- 신호대비 잡음비 : 신호가 가질 수 있는 최대 전력에 대한 잡음의 전력을 나타낸 것이다. 주로 영상 또는 동영상 손실 압축에서 화질 손실 정보를 평가할때 사용된다.
+![독수리](https://eandt.theiet.org/media/4951/eagle-example.jpg?anchor=center&mode=crop&width=1200&rnd=131546167640000000)
+
+
 ## 2. Relate Work 
 ### 2.1 Image Super-Resolution
 * [Image prior](https://dsp.stackexchange.com/questions/30875/what-is-an-image-prior)에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example-based method가 가장 성능이 좋았다.
