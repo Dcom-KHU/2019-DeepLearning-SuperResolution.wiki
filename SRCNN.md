@@ -28,15 +28,21 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 ## 2. Relate Work 
 ### 2.1 Image Super-Resolution
-* [Image prior](https://dsp.stackexchange.com/questions/30875/what-is-an-image-prior)에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example-based method가 가장 성능이 좋았다.
+* [Image prior](https://dsp.stackexchange.com/questions/30875/what-is-an-image-prior)에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example-based method가 가장 성능이 좋다고 발표했다.
   * 1.prediction model
   * 2.edge-based method
   * 3.Image statistical method
   * 4.patch based method(example-based method) 
-* example based method
+* example-based method
+  * Internal example-based method :  
+  * external example-based method :
 ### 2.2 CNN
-
+* SRCNN에 사용된 CNN의 특징
+  * 강력한 GPU를 통한 효율적인 트레이닝 구현
+  * ReLU의 사용
+  * 트레이닝을 위한 데이터 셋의 쉬운 접근
 ### 2.3 Deep learning for Image Restoration
+* MLP(Multi-Layer-Perception)
 ## 3. Convolutional Neural Networks for Super-Resolution 
 ![Fig3](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/Fig3.png)
 ### 3.1 Formulation
