@@ -22,7 +22,6 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 
 ### PSNR
-- 신호대비 잡음비 : 신호가 가질 수 있는 최대 전력에 대한 잡음의 전력을 나타낸 것이다. 주로 영상 또는 동영상 손실 압축에서 화질 손실 정보를 평가할때 사용된다.
 ![독수리](https://eandt.theiet.org/media/4951/eagle-example.jpg?anchor=center&mode=crop&width=1200&rnd=131546167640000000)
 
 
