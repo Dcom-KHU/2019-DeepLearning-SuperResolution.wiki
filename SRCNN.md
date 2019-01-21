@@ -93,12 +93,102 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 ## Experiments 
 
+
 ### 4.1 Training Data
 - Control Variable: Network Settings(f1=9, f2=1, f3=5, n1=64, n2=32)
 - Manipulated Variable: Size of Training Data(Different Dataset; 91 images([41], [50]), 395,909 images(ImageNet))
 - Validation Set: Set5([2])
 - Dependent Variable: PSNR(related to MSE; minimizing MSE is equal to maximizing PSNR)
 - Others: 91 images(33, 14, 24,800), ImageNet(33, 33, 5m); (size of training sub-images, stride, total), upscaling factor=3
+
+### 4.2 Learned Filters for Super-Resolution
+- Examples of learned first-layer filters trained on the ImageNet by an upscaling factor 3
+- Each learned filter has its specific functionality
+- a-e: edge detectors at different directions
+- f: texture extractor
+- g and h: Laplacian/Gaussian filters
+
+- Example feature maps of different layers
+
+### 4.3 Model(Speed) and Performance Trade-offs
+
+#### 4.3.1 Filter number
+- Control Variable: else
+- Manipulated Variable: number of filters(larger network(n1=128, n2=64), smaller network(n1=32, n2=16))
+- Dependent Variable: PSNR, Elapsed Time(sec)
+- Training Set: ImageNet
+- Validation Set: Set5(with an upscaling factor 3)
+- adding more filters in a layer brings superior performance
+- if fast speed is desired, a small network width is preferred.(still achieving better performance than SCB method)
+
+#### 4.3.2 Filter size
+- Control Variable: else
+- Manipulated Variable: size of filters
+- Dependent Variable: PSNR
+- Training Set: ImageNet
+- Validation Set: Set5(with an upscaling factor 3)
+
+##### 4.3.2.1 Fixed Second Layer Filter Size
+- (9-1-5) -> (11-1-7)
+- Reasonably larger filter size could grasp richer structural information, which in turn lead to better results.
+
+##### 4.3.2.2 Larger Second Layer Filter Size
+- (9-1-5) -> (9-3-5), (9-5-5)
+- Utilizing neighborhood information in the mapping stage is beneficial
+- The choice of the network scale should always be a trade-off between performance and speed
+
+#### 4.3.3 Number of Layers
+- Control Variable: else
+- Manipulated Variable: Number of Layers(adding another non-linear mapping layer)
+- Dependent Variable: PSNR
+- Training Set: ImageNet
+- Validation Set: Set5(with an upscaling factor 3)
+
+- (9-1-5) vs (9-1-1-5)
+- (9-3-5) vs (9-3-1-5)
+- (9-5-5) vs (9-5-1-5)
+- (9-1-1-5) vs (9-1-1-1-5)
+- (9-3-3-5) vs (9-3-3-3)
+- Not "The deeper the better"
+
+### 4.4 Comparisons to State-of-the-Arts
+- SRCNN vs state-of-the-art SR methods
+- SRCNN(f1=9, f2=5, f3=5, n1=64, n2=32 trained on ImageNet, upscaling factor = {2,3,4})
+- SC: Sparse Coding-based Method of Yang et al.
+- NE+LLE: Neighbour Embedding + Locally Linear Embedding Method
+- ANR: Anchored Neighbourhood Regression method
+- A+: Adjusted Anchored Neighbourhood Regression Method
+- KK: the method described in [25], which achieves the best performance among external example-based methods
+- All images down-sampled using the same bicubic kernel
+
+- Test set: Set5, Set14, and BSE200 (upscaling factor={2,3,4})
+- Evaluation Metrics: PSNR, SSIM, IFC(information fidelity criterion), NQM(noise quality measure), WPSNR(weighted peak signal-to-noise ratio), MSSSIM(multi-scale structure similarity index)
+
+#### 4.4.1 Quantitative and qualitative evaluation
+- the SRCNN produces much sharper edges than other approaches without any obvious artifacts across the image.
+- DNC vs SRCNN
+
+### 4.4.2 Running Time
+- SRCNN is always a trade-off between performance and speed
+- fastest network in SRCNN is still achieves better performance than the next state-of-the-art method
+
+## 4.5 Experiments on Color Channels
+- if super-resolution performance can be improved if we jointly consider all three channels in the process.
+- SRCNN is flexible to accept more channels without altering the learning mechanism and network design.
+- Transformed the color images into the YCbCr space. (SR algorithm only applied on the Y channel)
+
+### Implementation details
+- Training Set: 91-image dataset
+- Test Set: Set5
+- Network Setting: c=3(input), f1=9, f2=1, f3=5, n1=64, n2=32, upscaling factor=3
+### Comparisions
+- Y only: a single-channel network trained only on the luminance channel. The Cb, Cr channels are upscaled using bicubic interpolation
+- YCbCr: training is performed on the three channels of the YCbCr space
+- Y pre-train: only use the MSE of the Y channel as the loss to pre-train the network(to guarantee the performance on the Y channel), then employ the MSE of all channels to fine-tune the parameters
+- CbCr pre-train: use the MSE of the Cb, Cr channels as the loss to pre-train the network, then fine-tune the parameters on all channels.
+- RGB: training is performed on the three channels of the RGB space
+
+
 
 ## Further Analyses 
 (윤영빈, 이규태)
