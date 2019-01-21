@@ -54,7 +54,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 ### 3.3 Loss Function
 -- 사진 MSELoss
-- MSE Loss를 이용한다.
+- MSE Loss를 이용한다. PSNR 계산 시 좋은 성능을 보였다. 
 -- 사진 PSNR
  * PSNR이란? 
     주로 영상 또는 동영상 손실 압축에서 화질 손실 정보를 평가할때 사용된다.
