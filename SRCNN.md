@@ -22,7 +22,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 (배준기)
 
 ## Further Analyses 
-(이규태)
+(윤영빈, 이규태)
 
 ## Conclusion
 (정준현)
