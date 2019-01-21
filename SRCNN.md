@@ -3,11 +3,16 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 ## Abstract
 
-## Introduction
+## 1. Introduction
 
-## Relate Work
+## 2. Relate Work
 
-## Convolutional Neural Networks for Super-Resolution
+## 3. Convolutional Neural Networks for Super-Resolution
+### 3.1 Formulation
+
+### 3.2 Relationship to Sparse-Coding-Based Methods
+
+### 3.3 Loss Function
 
 ## Experiments
 
