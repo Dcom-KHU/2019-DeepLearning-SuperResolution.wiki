@@ -101,13 +101,18 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - Dependent Variable: PSNR(related to MSE; minimizing MSE is equal to maximizing PSNR)
 - Others: 91 images(33, 14, 24,800), ImageNet(33, 33, 5m); (size of training sub-images, stride, total), upscaling factor=3
 
+![fig4](https://user-images.githubusercontent.com/39299372/51464641-5be62a00-1da9-11e9-9c60-29ee0a9a898f.PNG)
+
 ### 4.2 Learned Filters for Super-Resolution
 - Examples of learned first-layer filters trained on the ImageNet by an upscaling factor 3
 - Each learned filter has its specific functionality
+
+![fig5](https://user-images.githubusercontent.com/39299372/51464642-5c7ec080-1da9-11e9-9361-d66ac6671df6.PNG)
 - a-e: edge detectors at different directions
 - f: texture extractor
 - g and h: Laplacian/Gaussian filters
 
+![fig6](https://user-images.githubusercontent.com/39299372/51464643-5c7ec080-1da9-11e9-8728-ad9f284b5bd3.PNG)
 - Example feature maps of different layers
 
 ### 4.3 Model(Speed) and Performance Trade-offs
@@ -118,6 +123,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - Dependent Variable: PSNR, Elapsed Time(sec)
 - Training Set: ImageNet
 - Validation Set: Set5(with an upscaling factor 3)
+![table1](https://user-images.githubusercontent.com/39299372/51464635-5b4d9380-1da9-11e9-8198-731cd7903b2f.PNG)
 - adding more filters in a layer brings superior performance
 - if fast speed is desired, a small network width is preferred.(still achieving better performance than SCB method)
 
@@ -133,6 +139,8 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - Reasonably larger filter size could grasp richer structural information, which in turn lead to better results.
 
 ##### 4.3.2.2 Larger Second Layer Filter Size
+![fig7](https://user-images.githubusercontent.com/39299372/51464644-5d175700-1da9-11e9-988f-91ab18f3cd81.PNG)
+
 - (9-1-5) -> (9-3-5), (9-5-5)
 - Utilizing neighborhood information in the mapping stage is beneficial
 - The choice of the network scale should always be a trade-off between performance and speed
@@ -144,9 +152,13 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - Training Set: ImageNet
 - Validation Set: Set5(with an upscaling factor 3)
 
+
+![fig8](https://user-images.githubusercontent.com/39299372/51464645-5d175700-1da9-11e9-852b-b9d845aecf58.PNG)
 - (9-1-5) vs (9-1-1-5)
 - (9-3-5) vs (9-3-1-5)
 - (9-5-5) vs (9-5-1-5)
+
+![fig9](https://user-images.githubusercontent.com/39299372/51464628-5a1c6680-1da9-11e9-96cf-5751a6636320.PNG)
 - (9-1-1-5) vs (9-1-1-1-5)
 - (9-3-3-5) vs (9-3-3-3)
 - Not "The deeper the better"
@@ -165,14 +177,24 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - Evaluation Metrics: PSNR, SSIM, IFC(information fidelity criterion), NQM(noise quality measure), WPSNR(weighted peak signal-to-noise ratio), MSSSIM(multi-scale structure similarity index)
 
 #### 4.4.1 Quantitative and qualitative evaluation
+![table234](https://user-images.githubusercontent.com/39299372/51464638-5be62a00-1da9-11e9-9834-d3f962b74230.PNG)
+
+![fig10](https://user-images.githubusercontent.com/39299372/51464629-5a1c6680-1da9-11e9-881a-94a082a65470.PNG)
 - the SRCNN produces much sharper edges than other approaches without any obvious artifacts across the image.
+
+![fig11](https://user-images.githubusercontent.com/39299372/51464630-5ab4fd00-1da9-11e9-83dc-ced351b2ea74.PNG)
 - DNC vs SRCNN
 
 #### 4.4.2 Running Time
+
+
+![fig12](https://user-images.githubusercontent.com/39299372/51464631-5b4d9380-1da9-11e9-8f96-f2207912188d.PNG)
+
 - SRCNN is always a trade-off between performance and speed
 - fastest network in SRCNN is still achieves better performance than the next state-of-the-art method
 
 ### 4.5 Experiments on Color Channels
+
 - if super-resolution performance can be improved if we jointly consider all three channels in the process.
 - SRCNN is flexible to accept more channels without altering the learning mechanism and network design.
 - Transformed the color images into the YCbCr space. (SR algorithm only applied on the Y channel)
@@ -188,8 +210,12 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 - CbCr pre-train: use the MSE of the Cb, Cr channels as the loss to pre-train the network, then fine-tune the parameters on all channels.
 - RGB: training is performed on the three channels of the RGB space
 
+![table5](https://user-images.githubusercontent.com/39299372/51464636-5be62a00-1da9-11e9-830f-b6e377d96ee1.PNG)
+
 - If we directly train on the YCbCr channels, the results are even worse than that of bicubic interpolation The training falls into a bad local minimum, due to the inherently different characteristics of the Y and Cb, Cr channels.
 - If we pre-train on the Y or Cb, Cr channels, the performance finally improves, but is still not better than "Y only" on the color image. This suggests that the Cb, Cr channels could decrease the performance of the Y channel when training is performed in a unified network.
+
+![fig13](https://user-images.githubusercontent.com/39299372/51464633-5b4d9380-1da9-11e9-9148-cbd37fabdaf1.PNG)
 - We observe that the Cb, Cr channels have higher PSNR values for "Y pre-train" than for "CbCr pre-train". The reason lies on the differences between the Cb, Cr channels and the Y channel. the number of activated filters represents that the algorithm is biased to the Y channel.
 - Training on the RGB channels achieves the best result on the color image. the RGB channels exhibit high cross-correlation among each other.
 - The improvement compared with the single-channel network is not that significant. This indicates that the Cb, Cr channels barely help in improving the performance.
