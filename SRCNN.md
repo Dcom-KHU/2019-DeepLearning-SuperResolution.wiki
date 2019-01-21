@@ -81,7 +81,13 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
     단위는 db이며, **손실이 적을수록 높은 값을 가진다**(분모에 MSE).
 
 ## Experiments 
-(배준기)
+
+### 4.1 Training Data
+- Control Variable: Network Settings(f1=9, f2=1, f3=5, n1=64, n2=32)
+- Manipulated Variable: Size of Training Data(Different Dataset; 91 images([41], [50]), 395,909 images(ImageNet))
+- Validation Set: Set5([2])
+- Dependent Variable: PSNR(related to MSE; minimizing MSE is equal to maximizing PSNR)
+- Others: 91 images(33, 14, 24,800), ImageNet(33, 33, 5m); (size of training sub-images, stride, total), upscaling factor=3
 
 ## Further Analyses 
 (윤영빈, 이규태)
