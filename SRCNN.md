@@ -22,8 +22,7 @@ SRCNN [(paper)](http://mmlab.ie.cuhk.edu.hk/projects/SRCNN.html)
 
 ## 2. Relate Work 
 ### 2.1 Image Super-Resolution
-* Image prior에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example-based method가 가장 성능이 좋았다.
-    * Image prior : 이미지 처리 문제에서 결과를 향상시키고, 처리 매개 변수를 쉽게 선택하고, 불확정성을 해결하는 이미지 집합에 대한 "사전 정보"이다.
+* [Image prior]("https://dsp.stackexchange.com/questions/30875/what-is-an-image-prior")에 따르면 단일 이미지 Super-Resolution(이하 SR)은 4가지 타입으로 분류, 그 중 yang의 논문에서 example-based method가 가장 성능이 좋았다.
   * 1. prediction model
   * 2. edge-based method
   * 3. Image statistical method
