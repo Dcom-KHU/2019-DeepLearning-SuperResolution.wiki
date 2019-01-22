@@ -2,23 +2,33 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
 
 ## Abstract.
 
-
 ## 1. Introduction
-(김한주)
-
-## 2. Related Work
+## 1.1
+(윤준현)
+## 1.2
 (이규태)
 
-## 3. Proposed Method규
-(윤준현)
-
-## 4. Understanding Properties
-(배준기)
-
-## 5. Experimental Result
+## 2. Method
 (정준현)
 
-## 6. Conclusion
+## 3. Experiments
+(김한주)
+### 3.1
+(김한주)
+### 3.2
+(김한주)
+
+### 3.3
+(배준기)
+### 3.4
+(배준기)
+### 3.5
+(배준기)
+
+## 4. Conclusion
+(윤영빈)
+
+## 5. Future work
 (윤영빈)
 
 ## ETC. 각자의 생각
