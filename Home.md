@@ -4,6 +4,8 @@ Welcome to the 2019-DeepLearning Super-Resolution wiki!
 - [[SRCNN]] (2019. 01. 21.)
 - [[VDSR]]  (2019. 01. 21.)
 
+:heavy_check_mark:  reference SR Survey Paper [[https://arxiv.org/abs/1808.03344]]
+
 ## Plan
 ### Study
 Meeting 2 Days per week, Monday and wednesday.  
