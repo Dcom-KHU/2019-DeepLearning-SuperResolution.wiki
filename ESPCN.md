@@ -188,14 +188,49 @@ training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
 * K2 GPU에서 3시간, 3배 업스케일된 ImageNet에서 7일 소요
 * PSNR을 척도로 사용
 
-### 3.3
-(배준기)
-### 3.4
-(배준기)
-### 3.5
-(배준기)
+### 3.3 Image super-resolution results
+#### 3.3.1 Benefits of the sub-pixel convolution layer
 
-## 4. Conclusion
+##### positive effect of the sub-pixel convolution layer
+- comparing against SRCNN's standard 9-1-5 model
+- using relu as the activation function
+- using 91 images and images from ImageNet as training set
+<Table1>
+- Training with more images using ESPCN has a far more significant impact on PSNR compared to SRCNN with similar number of parameters
+<Fig3> <Fig4>
+- visualized weights of ESPCN model against SRCNN 9-5-5 model (ImageNet)
+- the first and last layer filters have a strong similarity to designed features including the log-Gabor filters, wavelets, and Haar features
+- despite each filter is independent in LR space, ESPCN's independent filters is actually smooth in the HR space after PS
+- compared to SRCNN's last layer filters, ESPCN's final layer filters has complex patterns for different feature maps, it also has much richer and more meaningful representations
+
+##### positive effect of tanh activation function
+<Table2>
+- tanh function performs better for SISR compared to relu
+
+#### 3.3.2 Comparision to the state-of-the-art
+- ESPCN vs SRCNN(9-5-5) vs TNRD(7x75 stages)
+<Fig 5> <Fig 6>
+- Visual comparisions
+- the CNN methods create a much sharper and higher contrast images, ESPCN provides noticeably improvement over SRCNN
+
+### 3.4 Video super-resolution results
+- ESPCN vs single frame bicubic interpolation vs SRCNN(9-5-5)
+- Xiph database, Ultra Video Group database
+- ESPCN is the fastest
+<Tab3> <Tab4>
+- improvement is more significant than the results on the image data
+
+### 3.5 Run time evaluations
+<Fig2>
+- Set14, upscale factor=3
+- ESPCN runs a magnitude faster than the fastest methods published so far
+- Compared to SRCNN 9-5-5 ImageNet model, number of convolution required is r * r smaller
+- the number of total parameters of the model is 2.5 times smaller
+- thus the total complexity is 2.5 * r * r times lower
+#### run time evaluation on videos
+-Xiph, Ultra video Group database
+- When upscale factor=3, SRCNN 9-5-5 ImageNet takes 0.435s per frame, ESPCN takes only 0.038s per frame
+- When upscale factor=4, SRCNN takes 0.434s per frame, ESPCN takes only 0.029s per frame## 4. Conclusion
 (윤영빈)
 
 ## 5. Future work
