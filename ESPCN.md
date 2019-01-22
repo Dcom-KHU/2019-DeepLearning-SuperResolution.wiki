@@ -18,7 +18,19 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
     1. 단일의 LR 인스턴스로부터 HR을 복원하기 위해 자연 데이터에 있는 implicit redundancy를 학습
     2. reconstruction solution 공간을 제한하기 위해 제약된 사전 정보가 필요
 ## 1.1 Related Work
-(윤준현)
+- SISR의 목적 : 단일 LR 이미지로부터 HR이미지를 복구
+  * 대표적 방법 : edge-based, image statistics-based, patch-based(example-based) techniques
+- 최근 sparse-coding을 활용한 sparsity-based 기술이 각광받지만 비선형 재구성을 통한 희소 제약을 하기 위해 컴퓨팅 연산량이 매우 높음
+  * sparse-coding : 어떤 자연 이미지는 변환 영역에서 희소하게 표현되어 있다고 가정(논문 내 설명)
+---
+- LR과 HR의 이미지 패치의 비선형 매핑을 학습하기 위한 back-propagation 알고리즘을 사용한 SISR 방법들
+  1. extension of predictable convolution sparse-coding framework : SISR에 기반
+  2. multi-layer CNN : 희소 코딩에 영향을 받음
+  3. TNRN(multi-stage trainable nonlinear) : weight와 비선형성 훈련이 가능한 CNN의 대안
+  4. end-to-end로부터 cascaded sparse coding network 훈련 : 자연 희소 이미지를 활용하기 위해 LISTA(Learning iterative shrinkage and thresholding algorithm)에 영향을 받음
+  5. random forest
+- 네트워크 구조는 NN(neural network)에 제한 받지 않음
+
 ## 1.2 Motivations and contributions
 - 효율적인 알고리즘을 위해, 계산량과 메모리 사용량은 매우 중요하다. 
 - 비선형 관계를 학습하기 위한 딥러닝 모델은 기존의 사람이 디자인한 모델보다 매우 좋은 성능을 보여주고있다.  
