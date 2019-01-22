@@ -234,7 +234,7 @@ training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
 #### run time evaluation on videos
 - Xiph, Ultra video Group database
 - When upscale factor=3, SRCNN 9-5-5 ImageNet takes 0.435s per frame, ESPCN takes only 0.038s per frame
-- When upscale factor=4, SRCNN takes 0.434s per frame, ESPCN takes only 0.029s per frame## 4. Conclusion
+- When upscale factor=4, SRCNN takes 0.434s per frame, ESPCN takes only 0.029s per frame
 ---
 ## 4. Conclusion
 (윤영빈)
