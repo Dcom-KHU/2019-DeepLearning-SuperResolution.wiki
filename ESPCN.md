@@ -10,12 +10,12 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
 - LR을 통해 HR을 복구하는 것은 이미지 프로세싱에 중요한 주제이다.
 - SR 문제는 LR 데이터를 HR 데이터의 블러, 다운샘플, 노이즈 버전이라 가정하기 때문에 저주파수 요소에 의해 S정확하게 복원이 될 수 있다고 SR에서 가정한다.
 - SR의 방법들
-* Multi-image
-  * 다수의 이미지가 같은 씬의 LR 인스턴스로 사용 가능하다고 가정한다.
-  * 계산량이 많은 단점.
-* SISR
-  * 단일의 LR 인스턴스로부터 HR을 복원하기 위해 자연 데이터에 있는 implicit redundancy를 학습
-  * reconstruction solution 공간을 제한하기 위해 제약된 사전 정보가 필요
+  * Multi-image
+    1. 다수의 이미지가 같은 씬의 LR 인스턴스로 사용 가능하다고 가정한다.
+    2. 계산량이 많은 단점.
+  * SISR
+    1. 단일의 LR 인스턴스로부터 HR을 복원하기 위해 자연 데이터에 있는 implicit redundancy를 학습
+    2. reconstruction solution 공간을 제한하기 위해 제약된 사전 정보가 필요
 ## 1.1
 (윤준현)
 ## 1.2 Motivations and contributions
