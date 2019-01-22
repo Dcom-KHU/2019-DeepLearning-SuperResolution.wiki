@@ -17,7 +17,7 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
   * SISR
     1. 단일의 LR 인스턴스로부터 HR을 복원하기 위해 자연 데이터에 있는 implicit redundancy를 학습
     2. reconstruction solution 공간을 제한하기 위해 제약된 사전 정보가 필요
-## 1.1
+## 1.1 Related Work
 (윤준현)
 ## 1.2 Motivations and contributions
 - 효율적인 알고리즘을 위해, 계산량과 메모리 사용량은 매우 중요하다. 
