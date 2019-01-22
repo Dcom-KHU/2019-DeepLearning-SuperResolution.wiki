@@ -9,7 +9,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 ## 2. Related Work
 (이규태)
 
-## 3. Proposed Method규
+## 3. Proposed Method
 (윤준현)
 
 ## 4. Understanding Properties
