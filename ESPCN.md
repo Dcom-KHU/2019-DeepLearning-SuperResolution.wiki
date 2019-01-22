@@ -11,9 +11,10 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
 - SR 문제는 LR 데이터를 HR 데이터의 블러, 다운샘플, 노이즈 버전이라 가정하기 때문에 저주파수 요소에 의해 정확하게 복원이 될 수 있다고 가정
 ---
 - SR의 방법들
-  * Multi-image
-    1. 다수의 이미지가 같은 씬의 LR 인스턴스로 사용 가능하다고 가정
-    2. 계산량이 많은 단점.
+  * [Multi-image](http://toodle.cs.huji.ac.il/cs14/file.php/67735/SuperResolution.pdf)
+    1. 다수의 LR이미지를 통해 HR이미지를 만듦
+
+    2. 계산량이 많음.
   * SISR
     1. 단일의 LR 인스턴스로부터 HR을 복원하기 위해 자연 데이터에 있는 implicit redundancy를 학습
     2. reconstruction solution 공간을 제한하기 위해 제약된 사전 정보가 필요
@@ -23,12 +24,13 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
 - 최근 sparse-coding을 활용한 sparsity-based 기술이 각광받지만 비선형 재구성을 통한 희소 제약을 하기 위해 컴퓨팅 연산량이 매우 높음
   * sparse-coding : 어떤 자연 이미지는 변환 영역에서 희소하게 표현되어 있다고 가정(논문 내 설명)
 ---
-- LR과 HR의 이미지 패치의 비선형 매핑을 학습하기 위한 back-propagation 알고리즘을 사용한 SISR 방법들
+- LR과 HR의 이미지 패치의 [비선형 매핑](https://excelsior-cjh.tistory.com/66)을 학습하기 위한 back-propagation 알고리즘을 사용한 SISR 방법
   1. extension of predictable convolution sparse-coding framework : SISR에 기반
   2. multi-layer CNN : 희소 코딩에 영향을 받음
   3. TNRN(multi-stage trainable nonlinear) : weight와 비선형성 훈련이 가능한 CNN의 대안
   4. end-to-end로부터 cascaded sparse coding network 훈련 : 자연 희소 이미지를 활용하기 위해 LISTA(Learning iterative shrinkage and thresholding algorithm)에 영향을 받음
-  5. random forest
+- Neural network를 사용하지 않는 방법
+  1. [random forest](https://excelsior-cjh.tistory.com/166?category=918734) : 하나의 특징으로부터 많은 결정트리를 만들어 개별 결정트리의 예측값들 중에서 가장 많은 선택을 받은 클래스(또는 label)로 예측하는 알고리즘(결정트리는 임의성에 의해 서로다른 특징을 지님)
 
 ## 1.2 Motivations and contributions
 - 효율적인 알고리즘을 위해, 계산량과 메모리 사용량은 매우 중요하다. 
