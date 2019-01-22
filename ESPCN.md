@@ -246,7 +246,7 @@ training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
 - (김한주) 
 - (이규태)
 - (윤준현)
-- (배준기)
+- 얼른 구현해보고 싶다 ^^
 - CNN Based SR methods의 공통적인 문제점이었던 HR space를 network의 input으로 하는 점을 면밀히 지켜보고 이를 해결했다는 점이 인상적이었으며 Methods 부분에서 train data에 대해서 preshuffle을 통해 속도를 더 빠르게할 수 있다는 데 이해가 잘 안된다.
 - (윤영빈)
 - (신은섭)
