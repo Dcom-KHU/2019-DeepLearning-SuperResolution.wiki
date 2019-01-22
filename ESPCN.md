@@ -29,7 +29,6 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
   3. TNRN(multi-stage trainable nonlinear) : weight와 비선형성 훈련이 가능한 CNN의 대안
   4. end-to-end로부터 cascaded sparse coding network 훈련 : 자연 희소 이미지를 활용하기 위해 LISTA(Learning iterative shrinkage and thresholding algorithm)에 영향을 받음
   5. random forest
-- 네트워크 구조는 NN(neural network)에 제한 받지 않음
 
 ## 1.2 Motivations and contributions
 - 효율적인 알고리즘을 위해, 계산량과 메모리 사용량은 매우 중요하다. 
