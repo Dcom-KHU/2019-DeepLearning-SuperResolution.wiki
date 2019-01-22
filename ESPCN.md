@@ -7,12 +7,12 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
   * sub-pixel convolution layer : 최종 LR 특징 맵을 HR output으로 upscale할 upscaling 필터를 학습
 
 ## 1. Introduction
-- LR을 통해 HR을 복구하는 것은 이미지 프로세싱에 중요한 주제이다.
-- SR 문제는 LR 데이터를 HR 데이터의 블러, 다운샘플, 노이즈 버전이라 가정하기 때문에 저주파수 요소에 의해 S정확하게 복원이 될 수 있다고 SR에서 가정한다.
+- LR을 통해 HR을 복구하는 것은 이미지 프로세싱에 중요한 주제
+- SR 문제는 LR 데이터를 HR 데이터의 블러, 다운샘플, 노이즈 버전이라 가정하기 때문에 저주파수 요소에 의해 정확하게 복원이 될 수 있다고 가정
 ---
 - SR의 방법들
   * Multi-image
-    1. 다수의 이미지가 같은 씬의 LR 인스턴스로 사용 가능하다고 가정한다.
+    1. 다수의 이미지가 같은 씬의 LR 인스턴스로 사용 가능하다고 가정
     2. 계산량이 많은 단점.
   * SISR
     1. 단일의 LR 인스턴스로부터 HR을 복원하기 위해 자연 데이터에 있는 implicit redundancy를 학습
