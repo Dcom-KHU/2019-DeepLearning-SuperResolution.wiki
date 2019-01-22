@@ -26,7 +26,97 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
   2. 하나의 upscale filter를 사용하는 것이 아니라 각 층마다 학습된다. 명시적인 interpolation을 사용하지 않는다. 즉, 네트워크가 암시적으로 학습한다. 이를 통해 재구성 정확도가 향상된 것을 알 수 있다.
 
 ## 2. Method
-(정준현)
+Method
+
+
+ISR를 model이 estimate한 HR image라고하고, IHR를 original HR image라고 하고, ILR를 IHR에서 downscale한 image라고 표시하겠다.
+
+IHR에서 ILR로 downscale할 때는 Gaussian filter를 이용하여 blurry하게 만든다음, upscaling ratio r로 downscale을 해준다. 따라서 ILR는 shape H x W x C를 가지게 되고, IHR는 rH x rW x rC를 shape로 가지게 된다.
+
+- Overall Network Architecture
+![](https://3.bp.blogspot.com/-o1R1Fzg62M8/XEakguRMNeI/AAAAAAAAAQw/6qNitQdOoSci8KesdWTQmiWbAOOOHAF3ACK4BGAYYCw/s1600/Screenshot%2Bfrom%2B2019-01-22%2B14-04-56.png)
+
+
+
+
+위 그림에서 볼 수 있듯, LR 이미지가 upscaling되지 않은채로 network의 input으로 들어간다.
+
+아래의 수식처럼 Convolution layer 2개(hidden layers)를 거쳐서 feature들을 추출해낸 다음, Sub-Pixel Convolution layer에서 HR space로 upscaling해주게 된다.
+
+
+
+![](https://3.bp.blogspot.com/-60qKJCxUW1s/XEalKJqW97I/AAAAAAAAAQ8/c9hslGlesJ4V6-YVuyTHrjuTjUAgZxCKwCK4BGAYYCw/s640/Screenshot%2Bfrom%2B2019-01-22%2B14-07-44.png)
+
+- Transposed Convolutional Layer (a.k.a. deconvolutions or fractionally strided convolutions)
+
+
+
+_어떤 곳에선 deconvolution이라는 이름을 사용하지만 실제론 deconvolution이 아니기 때문에 부적절합니다. 상황을 악화시키기 위해 deconvolution이 존재하지만, 딥러닝 분야에선 흔하지 않습니다. 실제 deconvolution은 convolution의 과정을 되돌립니다. 하나의 convolutional layer에 이미지를 입력한다고 상상해보겠습니다. 이제 출력물을 가져와 블랙 박스에 넣으면 원본 이미지가 다시 나타납니다. 이럴 경우 블랙박스가 deconvolution을 수행한다고 할 수 있습니다. 이 deconvolution이 convolutional layer가 수행하는 것의 수학적 역 연산입니다._
+
+_Transposed Convolution은 deconvolutional layer와 동일한 공간 해상도를 생성하기 점은 유사하지만 실제 수행되는 수학 연산은 다릅니다. Transposed Convolutional layer는 정기적인 convolution을 수행하며 공간의 변화를 되돌립니다._
+
+
+![](https://4.bp.blogspot.com/-R5yyIow_pDM/XEamLTUGpkI/AAAAAAAAARQ/Ke4HnfwuvUk6CyZtsQqJegCLtxqXhvkyQCK4BGAYYCw/s400/1_BMngs93_rm2_BpJFH2mS0Q.gif)
+
+
+_2D convolution with no padding, stride of 2 and kernel of 3_
+
+_혼란스러울 수 있으므로 구체적인 예를 보겠습니다. convolution layer에 넣을 5x5 이미지가 있습니다. stride는 2, padding은 없고 kernel은 3x3입니다. 이 결과는 2x2 이미지가 생성됩니다._
+
+_이 과정을 되돌리고 싶다면, 역 수학 연산을 위해 input의 각 픽셀으로부터 9개의 값을 뽑아야 합니다. 그 후에 우리는 stride가 2인 출력 이미지를 지나갑니다. 이 방법이 deconvolution입니다_
+
+
+![](https://1.bp.blogspot.com/-cvFPgiZhAoE/XEamWitWeLI/AAAAAAAAARg/6mJ-FoqMNeokHdzEjOgyt4QTXny_ccKvACK4BGAYYCw/s320/1_Lpn4nag_KRMfGkx1k6bV-g.gif)
+
+
+_Transposed 2D convolution with no padding, stride of 2 and kernel of 3_
+
+ >출처 : https://zzsza.github.io/data/2018/02/23/introduction-convolution/
+
+
+
+- Efficient sub-pixel convolution layer
+
+
+
+LR feature maps로 부터 HR image를 만들어내는 layer. 각 feature map마다 upscaling filter가 존재한다.
+![](https://3.bp.blogspot.com/-pqht-rN_D90/XEau1p8UVBI/AAAAAAAAAR0/wLFyML-eWPE7o_LcNJLtT4wmxKxfTJi_gCK4BGAYYCw/s640/Screenshot%2Bfrom%2B2019-01-22%2B14-48-59.png)
+
+
+위의 수식에서 PS가 Efficient sub-pixel convolution layer를 의미한다. 즉 , Convolution layer를 거쳐 나온 feature maps를 periodic shuffling operator를 통해 tensor를 재배치한다는 의미이다. PS를 거치기 전에는 shape이 H x W x (C x r x r) 이었다가, PS를 거친 후 shape이 rH x rW x C로 변하게 된다.
+
+ 구체적으로, PS 변환은 아래와 같은 수식에 의해 이루어진다.
+
+![](https://4.bp.blogspot.com/-8qe0iKau0Zk/XEawDcPWZmI/AAAAAAAAASA/sTaIR3PVjQUtSCUfUAYZNXazdSz55VpVACK4BGAYYCw/s640/Screenshot%2Bfrom%2B2019-01-22%2B14-54-12.png)
+
+overall architecture 그림을 참고하면서 C = 1, c = 0, r = 3 인 상황에서
+
+1) x = 0, y = 0, c = 0 를 대입하면, PS(T)0,0,0 = T0,0,0
+
+2) x = 1, y = 0, c = 0 를 대입하면, PS(T)1,0,0 = T0,0,1
+
+3) x = 4, y = 0, c = 0 를 대입하면, PS(T)4,0,0 = T1,0,0
+
+
+
+이런식으로 값을 대입해보면서 그림을 참고하면, 어떻게 재배치가 되는것인지 이해하기 수월하다.
+
+
+
+
+
+- MSE Loss
+
+
+training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
+
+![](https://2.bp.blogspot.com/-MtyU47yYKfo/XEayPMSNxnI/AAAAAAAAASM/zpL7VoYphLQWVFEnw1tk9jTqaLkGESRBwCK4BGAYYCw/s640/Screenshot%2Bfrom%2B2019-01-22%2B15-03-07.png)
+
+
+
+즉, LR image를 input으로 넣고, convolution layer -> PS layer를 거쳐서 나온 output을 HR image에 대해서 pixel-wise mean square를 적용한 것이다.
+
+
 
 ## 3. Experiments
 * 사용한 데이터셋들과 성능 점수, 실행 시간 등은 해당 링크에서 다운 받을 수 있다. (207MB, 논문 링크 참조)
