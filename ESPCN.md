@@ -13,8 +13,8 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
 - SR의 방법들
   * [Multi-image](http://toodle.cs.huji.ac.il/cs14/file.php/67735/SuperResolution.pdf)
     1. 다수의 LR이미지를 통해 HR이미지를 만듦
-
     2. 계산량이 많음.
+  ![1](https://user-images.githubusercontent.com/30404630/51551792-8ff94200-1eb2-11e9-986c-a4434973c061.png)
   * SISR
     1. 단일의 LR 인스턴스로부터 HR을 복원하기 위해 자연 데이터에 있는 implicit redundancy를 학습
     2. reconstruction solution 공간을 제한하기 위해 제약된 사전 정보가 필요
@@ -31,6 +31,7 @@ ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
   4. end-to-end로부터 cascaded sparse coding network 훈련 : 자연 희소 이미지를 활용하기 위해 LISTA(Learning iterative shrinkage and thresholding algorithm)에 영향을 받음
 - Neural network를 사용하지 않는 방법
   1. [random forest](https://excelsior-cjh.tistory.com/166?category=918734) : 하나의 특징으로부터 많은 결정트리를 만들어 개별 결정트리의 예측값들 중에서 가장 많은 선택을 받은 클래스(또는 label)로 예측하는 알고리즘(결정트리는 임의성에 의해 서로다른 특징을 지님)
+![forest](https://user-images.githubusercontent.com/30404630/51551797-94255f80-1eb2-11e9-99dc-9b6d658bbaf9.png)
 
 ## 1.2 Motivations and contributions
 - 효율적인 알고리즘을 위해, 계산량과 메모리 사용량은 매우 중요하다. 
