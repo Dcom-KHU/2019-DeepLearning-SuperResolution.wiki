@@ -33,7 +33,7 @@ ISR를 model이 estimate한 HR image라고하고, IHR를 original HR image라고
 
 IHR에서 ILR로 downscale할 때는 Gaussian filter를 이용하여 blurry하게 만든다음, upscaling ratio r로 downscale을 해준다. 따라서 ILR는 shape H x W x C를 가지게 되고, IHR는 rH x rW x rC를 shape로 가지게 된다.
 
-- Overall Network Architecture
+**- Overall Network Architecture**
 ![](https://3.bp.blogspot.com/-o1R1Fzg62M8/XEakguRMNeI/AAAAAAAAAQw/6qNitQdOoSci8KesdWTQmiWbAOOOHAF3ACK4BGAYYCw/s1600/Screenshot%2Bfrom%2B2019-01-22%2B14-04-56.png)
 
 
@@ -47,7 +47,7 @@ IHR에서 ILR로 downscale할 때는 Gaussian filter를 이용하여 blurry하�
 
 ![](https://3.bp.blogspot.com/-60qKJCxUW1s/XEalKJqW97I/AAAAAAAAAQ8/c9hslGlesJ4V6-YVuyTHrjuTjUAgZxCKwCK4BGAYYCw/s640/Screenshot%2Bfrom%2B2019-01-22%2B14-07-44.png)
 
-- Transposed Convolutional Layer (a.k.a. deconvolutions or fractionally strided convolutions)
+**- Transposed Convolutional Layer** (a.k.a. deconvolutions or fractionally strided convolutions)
 
 
 
@@ -75,7 +75,7 @@ _Transposed 2D convolution with no padding, stride of 2 and kernel of 3_
 
 
 
-- Efficient sub-pixel convolution layer
+**- Efficient sub-pixel convolution layer**
 
 
 
@@ -105,7 +105,7 @@ overall architecture 그림을 참고하면서 C = 1, c = 0, r = 3 인 상황에
 
 
 
-- MSE Loss
+**- MSE Loss**
 
 
 training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
