@@ -1,6 +1,6 @@
 ESPCN [paper](https://arxiv.org/pdf/1609.05158.pdf)
 
-## Abstract.
+## 0. Abstract.
 - 최근 DNN 모델들은 SISR에서 좋은 성과를 내었지만 HR(high resolution) 공간에서 SR 연산을 하기 때문에 계산 복잡도가 높다.
 - LR(low resolution) 공간에서 특징 맵을 뽑아내는 새로운 CNN을 제안
 - 이 CNN은 sub-pixel convolution layer를 도입하여 각 특징 맵을 train할 매우 복잡한 upscaling 필터를 가짐에도 연산량 줄였다. 
