@@ -241,17 +241,17 @@ training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
 ---
 ## 4. Conclusion
 (윤영빈)
-- 첫번째 레이어의 non-adaptive한 모델이 adaptive한 모델과 비교해 upscaling for single image super resolution에 대해 성능이 더 낮고, 계산 복잡도가 높음
+- 첫번째 레이어에서 non-adaptive upscaling한 모델이 adaptive scaling한 모델과 비교해 upscaling for single image super resolution에 대해 성능이 더 낮고, 계산 복잡도가 높음
 - 이를 해결하기 위해 HR space대신 LR space에서 feature들을 추출하는것이 낫다.
 - 또한 LR space를 이용하기 위해 sub-pixel convolution layer를 사용하는 것이 좋은데, 이는 LR데이터를 계산량을 거의 늘리지 않고 HR space에서 super-resolving할 수 있도록 한다.
 
-- 결국 기존의 CNN방식과 비교해 속도와 성능 모두 향상되었으며(시간 10배 빨라짐, img+0.15dB, vid+0.38dB), 단일 GPU로도 실시간 SR HD영상을 만들 수 있게 됨
+- 결국 기존의 CNN방식과 비교해 속도와 성능 모두 향상되었으며(시간 10배 빨라짐, img+0.15dB, vid+0.39dB), 단일 GPU로도 실시간 SR HD영상을 만들 수 있게 됨
 
 ## 5. Future work
 - 비디오 정보를 처리할 때 보통 하나의 장면은 인접한 프레임과 비슷한 정보들을 가지고 있지만, 장면이 바뀌거나 갑자기 물체가 나타나고 사라지는 장면에서는 그렇지 않다.
-- 이러한 장면들은 학습시 실제로는 필요없는 데이터들(암시적 중복 데이터)를 만들어낸다
+- 이러한 장면들은 학습시 추가적인 중복 데이터들을 만들어낸다
 - Spatio-temporal network는 비디오의 시간정보를 활용해 사람의 행동을 인지하는데 널리 사용된다.
-- -> 앞으로, ESPCN을 spatio temporal network로 확장해서 3D convolution을 사용해 여러 인접한 프레임들로부터 하나의 프레임을 SR할것이다
+- -> 앞으로, ESPCN을 spatio temporal network로 확장해서 ![3D convolution](https://jay.tech.blog/2017/02/02/3d-convolutional-networks/)을 사용해 여러 인접한 프레임들로부터 하나의 프레임을 SR할것이다
 
 ## ETC. 각자의 생각
 - SR분야가 구현, 테스트 시 데이터셋 구하기(만들기)가 쉽다는 점이 매력적이다. 하지만 내가 구현할 땐 어려울 것 같다^^
