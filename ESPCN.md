@@ -260,4 +260,4 @@ training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
 - 얼른 구현해보고 싶다 ^^
 - CNN Based SR methods의 공통적인 문제점이었던 HR space를 network의 input으로 하는 점을 면밀히 지켜보고 이를 해결했다는 점이 인상적이었으며 Methods 부분에서 train data에 대해서 preshuffle을 통해 속도를 더 빠르게할 수 있다는 데 이해가 잘 안된다.
 - 구현해보면서 확실히 정립시켜야겠다. 3D convolution에 대해서는 더 찾아봐야겠다
-- (신은섭)
+- (신은섭) 이미지를 확대해가면서 생기는 Computational Cost를 줄이는 방법이 참신했다.
