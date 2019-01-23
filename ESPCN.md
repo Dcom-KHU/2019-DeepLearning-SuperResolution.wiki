@@ -251,7 +251,7 @@ training을 위해서, 아래의 수식과 같이 MSE loss를 사용하였다.
 - 비디오 정보를 처리할 때 보통 하나의 장면은 인접한 프레임과 비슷한 정보들을 가지고 있지만, 장면이 바뀌거나 갑자기 물체가 나타나고 사라지는 장면에서는 그렇지 않다.
 - 이러한 장면들은 학습시 추가적인 중복 데이터들을 만들어낸다
 - Spatio-temporal network는 비디오의 시간정보를 활용해 사람의 행동을 인지하는데 널리 사용된다.
-- -> 앞으로, ESPCN을 spatio temporal network로 확장해서 ![3D convolution](https://jay.tech.blog/2017/02/02/3d-convolutional-networks/)을 사용해 여러 인접한 프레임들로부터 하나의 프레임을 SR할것이다
+- -> 앞으로, ESPCN을 spatio temporal network로 확장해서 [3D convolution](https://jay.tech.blog/2017/02/02/3d-convolutional-networks/)을 사용해 여러 인접한 프레임들로부터 하나의 프레임을 SR할것이다
 
 ## ETC. 각자의 생각
 - SR분야가 구현, 테스트 시 데이터셋 구하기(만들기)가 쉽다는 점이 매력적이다. 하지만 내가 구현할 땐 어려울 것 같다^^
