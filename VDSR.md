@@ -63,7 +63,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 
 ## ETC. 각자의 생각
 - (김한주) 
-- (윤준현)
+- (윤준현) : ESPCN에 비해 수식과 관련된 것이 간단해서 이해하기 쉬웠다. residual image를 활용해 보간된 저해상도 이미지를 고해상도로 dimension 변화 없이 SR한 것이 새로웠다.
 - (배준기)
 - (정준현)
 - (윤영빈)
