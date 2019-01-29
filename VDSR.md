@@ -24,8 +24,12 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - x를 ILR(interpolated low-resolution), y를 HR로 둔다.
 - y^ = f(x) 관계를 유추하는 모델 f를 학습(y^은 목표 HR이미지 평가)
 - Loss : MSE 방법
-#### 3.2.1 Residual learning
-
+- Residual learning
+  - SRCNN : 많은 weight layer를 가짐으로써 long-term memory가 필요한 end-to-end 관계가 됨-> vanishing / exploding gradients 문제
+  - residual image r의 관계식 : r = y - x(대체로 r은 0이거나 작은 값)
+  - loss function
+  - residual image는 VDSR network의 loss layer에 반영됨
+    -
 ## 4. Understanding Properties
 (윤영빈)
 
