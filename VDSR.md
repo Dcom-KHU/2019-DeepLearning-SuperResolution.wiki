@@ -11,8 +11,8 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 
 ## 3. Proposed Method
 ### 3.1 Proposed Network
-- 첫번째와 마지막 레이어를 제외하고 d레이어를 사용(3*3 spatial region을 연산하는 64개 채널 : 3*3*64) 
-- 첫번째 레이어는 입력 이미지 연산, 마지막 레이어는 이미지 재구성에 사용(3*3*64의 단일 필터)
+- 첫번째와 마지막 레이어를 제외하고 d레이어를 사용(3 * 3 spatial region을 연산하는 64개 채널 : 3 * 3 *6 4) 
+- 첫번째 레이어는 입력 이미지 연산, 마지막 레이어는 이미지 재구성에 사용(3 * 3 * 64의 단일 필터)
 - 깊은 네트워크를 사용하는 것의 문제점은 convolution이 일어날 때마다 feature 맵의 사이즈가 줄어듦
   - ex) (n+1)*(n+1) 입력이미지가 receptive field size n*n인 네트워크를 거치면 출력이 1*1
 - center-surround
