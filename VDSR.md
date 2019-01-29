@@ -14,8 +14,8 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 ![constructure](https://user-images.githubusercontent.com/30404630/51880399-75473180-23ba-11e9-97c8-0a7868c11424.png)
 - 첫번째와 마지막 레이어를 제외하고 d레이어를 사용(3 * 3 spatial region을 연산하는 64개 채널 : 3 * 3 *64) 
 - 첫번째 레이어는 입력 이미지 연산, 마지막 레이어는 이미지 재구성에 사용(3 * 3 * 64의 단일 필터)
-- 깊은 네트워크를 사용하는 것의 문제점은 convolution이 일어날 때마다 feature 맵의 사이즈가 줄어듦
-  - ex) (n+1)*(n+1) 입력이미지가 receptive field size n*n인 네트워크를 거치면 출력이 1*1
+- pooling과 같은 차원 줄이기 방법은 사용하지 않음
+- residual learning을 위해 skip connection
 - center-surround : 중앙의 pixel을 추론하기 위해 주변의 pixel을 사용 
   - 장점 : 불량조건 문제에 주변 이미지가 제약을 주기 때문에 유용
   - 문제점 : 요구되는 주변 영역이 클 경우에 유용하지 않다. crop 후에 이미지가 너무 작아질 수 있다.
@@ -41,12 +41,10 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - 높은 learning rate : 수렴 속도 빠름 but vanishing / exploding gradients 문제
 - 높은 learning rate(0.1)로 발생하는 문제를 adjustable gradient clipping을 통해 해결
 #### 3.2.3 Adjustable gradient clipping
-[(gradient clipping](https://user-images.githubusercontent.com/30404630/51880397-74ae9b00-23ba-11e9-8fc5-2fde56f4c3b7.png)
-- gradient clipping : 
-
+![gradient clipping](https://user-images.githubusercontent.com/30404630/51880397-74ae9b00-23ba-11e9-8fc5-2fde56f4c3b7.png)
+- [gradient clipping](https://dhhwang89.tistory.com/90) : 활성화 함수의 미분 값이 매우 클 경우 ㄱ 
 - adjustable gradient clipping : 학습 속도를 담금질할때 마다 gradient clipping을 조정
   - [−𝜃/𝛾,𝜃/𝛾] (𝛾 is current learning rate) -> learning rate 수치가 변경될때 마다 clipping 범위가 바뀜.
-
 #### 3.2.4 Multi-scale
 ![multo-scale](https://user-images.githubusercontent.com/30404630/51880398-75473180-23ba-11e9-9485-d56f784fd104.png)
 - 각각의 scale factor 훈련 데이터 셋을 하나의 데이터 셋으로 통합
