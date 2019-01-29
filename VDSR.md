@@ -15,11 +15,16 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - 첫번째 레이어는 입력 이미지 연산, 마지막 레이어는 이미지 재구성에 사용(3 * 3 * 64의 단일 필터)
 - 깊은 네트워크를 사용하는 것의 문제점은 convolution이 일어날 때마다 feature 맵의 사이즈가 줄어듦
   - ex) (n+1)*(n+1) 입력이미지가 receptive field size n*n인 네트워크를 거치면 출력이 1*1
-- center-surround
-  - 문제점 : 
+- center-surround : 중앙의 pixel을 추론하기 위해 주변의 pixel을 사용 
+  - 장점 : 불량조건 문제에 주변 이미지가 제약을 주기 때문에 유용
+  - 문제점 : 요구되는 주변 영역이 클 경우에 유용하지 않다. crop 후에 이미지가 너무 작아질 수 있다.
   - 해결 : feature map 사이즈를 모두 같게 하기 위해 convolution 전에 pad zero를 함 -> 좋은 결과
+- 이미지 detail이 예측되면 최종 이미지를 제공하기 위해 이들은 다시 입력 ILR 이미지로 추가 됨(back-propagation)  
 ### 3.2 Training 
-- 
+- x를 ILR(interpolated low-resolution), y를 HR로 둔다.
+- y^ = f(x) 관계를 유추하는 모델 f를 학습(y^은 목표 HR이미지 평가)
+- Loss : MSE 방법
+#### 3.2.1 Residual learning
 
 ## 4. Understanding Properties
 (윤영빈)
