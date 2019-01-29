@@ -5,7 +5,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - 작은 필터를 깊은 네트워크에서 연속적으로 많이 거치면서 효율적으로 유의미한 정보 추출 가능
 - VDSR은 deep network의 복잡한 계산 문제를 residual learning으로 해결
 - learning rate를 올려 학습 속도를 높임.
-- VDSR은 이전의 방법보다 정확도가 높고 선명도 또한 돋보인다.
+- VDSR은 이전의 방법보다 정확도와 선명도가 높음.
 
 ## 1. Introduction
 (김한주)
