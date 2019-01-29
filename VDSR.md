@@ -11,7 +11,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 
 ## 3. Proposed Method
 ### 3.1 Proposed Network
-- 첫번째와 마지막 레이어를 제외하고 d레이어를 사용(3 * 3 spatial region을 연산하는 64개 채널 : 3 * 3 *6 4) 
+- 첫번째와 마지막 레이어를 제외하고 d레이어를 사용(3 * 3 spatial region을 연산하는 64개 채널 : 3 * 3 *64) 
 - 첫번째 레이어는 입력 이미지 연산, 마지막 레이어는 이미지 재구성에 사용(3 * 3 * 64의 단일 필터)
 - 깊은 네트워크를 사용하는 것의 문제점은 convolution이 일어날 때마다 feature 맵의 사이즈가 줄어듦
   - ex) (n+1)*(n+1) 입력이미지가 receptive field size n*n인 네트워크를 거치면 출력이 1*1
@@ -27,22 +27,29 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 #### 3.2.1 Residual learning
 - SRCNN : 많은 weight layer를 가짐으로써 long-term memory가 필요한 end-to-end 관계가 됨-> vanishing / exploding gradients 문제
 - residual image r의 관계식 : r = y - x(대체로 r은 0이거나 작은 값)
-- loss function
+- loss function : 1/2 ‖𝐫−𝑓(𝐱)‖^2
 - residual image는 VDSR network의 loss layer에 반영됨
-- loss layer 입력 값 : residual estimates, network input(ILR image), ground truth image
+- loss layer 입력 값 : residual estimates, network input(ILR image), ground truth HR image
+- final SR result = f(x) + x
 - 훈련은 역전파에 기반한 mini-batch gradient decent를 사용하여 regression objective를 최적화함으로써 수행
-- momentum parameter : 0.9로 설정
+- SGD momentum : 0.9로 설정
 - 훈련은 weight decay에 의해 정규화(L2 penalty : * 0.0001)
 #### 3.2.2 High learning rates for very deep networks
 - 낮은 learning rate : 수렴 속도가 늦음 
 - 높은 learning rate : 수렴 속도 빠름 but vanishing / exploding gradients 문제
-- 높은 learning rate로 발생하는 문제를 adjustable gradient clipping을 통해 해결
+- 높은 learning rate(0.1)로 발생하는 문제를 adjustable gradient clipping을 통해 해결
 #### 3.2.3 Adjustable gradient clipping
-- gradient clipping 
-- adjustable clipping
+- gradient clipping : 
+
+- adjustable gradient clipping : 학습 속도를 담금질할때 마다 gradient clipping을 조정
+  - [−𝜃/𝛾,𝜃/𝛾] (𝛾 is current learning rate) -> learning rate 수치가 변경될때 마다 clipping 범위가 바뀜.
 
 #### 3.2.4 Multi-scale
-- 
+- 각각의 scale factor 훈련 데이터 셋을 하나의 데이터 셋으로 통합
+- parameter들이 정의된 모든 scale factor를 거쳐 공유됨 -> 네트워크 저장 / 복원의 경제적 방법
+- input patch size = receptive field size
+- mini-batch : 64 sub-image
+- MatConvNet package 사용
 ## 4. Understanding Properties
 (윤영빈)
 
