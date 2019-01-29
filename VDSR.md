@@ -9,6 +9,29 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 
 ## 1. Introduction
 (김한주)
+ - SISR은 보안, 감시영상, 의료영상 등 컴퓨터 비전 분야에서 널리 쓰인다.
+ - 초기에는 바이큐빅보간, Lanczos 리샘플링이 쓰였다.
+    - Lanczos 리샘플링: 이산적인 값들 사이를 부드러운 곡선으로 메꿔주는 알고리즘
+![Lanczos](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/%EB%9E%80%EC%B4%88%EC%8A%A4.JPG)
+
+ - 현재(논문 발표 당시)의 학습은 LR에서 HR로의 매핑을 학습했다.
+ - SRCNN은 SR에서 end-to-end 학습이 가능함을 보여주었고 성능이 좋다.
+ - 하지만 SRCNN의 한계
+    - 작은 이미지 영역의 상황에 의존한다.
+    - 학습속도가 너무 느리다.
+    - 네트워크가 단일 규모로만 작동한다.(각각의 layer는 자기의 역할이 특화되는 쪽으로 학습된다.)
+ - VDSR은 매우 큰 이미지 영역에 적용할 수 있다.
+ - upscale factor가 클 경우 작은 패치에 포함된 정보로는 복원하기에 충분하지 않다.
+    - VDSR은 큰 컨볼루션(receptive) 필터를 사용해서 큰 이미지의 지역성(context)을 고려한다.
+ - residual-learning: LR와 HR은 동일한 정보를 상당부분 공유하므로 그 차이를 학습하여 학습 속도를 높였다.
+    - 학습속도가 SRCNN보다 104배 빠르다.
+ - upscale factor에 종속적인 모델은 실제 사용자에게 비실용적이다.
+    - 따라서 우리는 하나의 모델로 어떤 scale factor값도 SR할 수 있다.(multi-scale)
+
+**- 요약 - VDSR은 SR도 정확하고, 학습속도도 빠르고, multi-scale도 가능하다.**
+
+![VDSR](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/VDSR_graph.JPG)
+
 
 ## 2. Related Work
 (배준기)
