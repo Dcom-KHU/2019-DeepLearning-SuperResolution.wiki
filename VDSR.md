@@ -33,7 +33,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - residual image는 VDSR network의 loss layer에 반영됨
 - loss layer 입력 값 : residual estimates, network input(ILR image), ground truth HR image
 - final SR result = f(x) + x
-- 훈련은 역전파에 기반한 mini-batch gradient decent를 사용하여 regression objective를 최적화함으로써 수행
+- [훈련은 역전파에 기반한 mini-batch gradient decent를 사용하여 regression objective를 최적화함으로써 수행](https://arclab.tistory.com/150)
 - SGD momentum : 0.9로 설정
 - 훈련은 weight decay에 의해 정규화(L2 penalty : * 0.0001)
 #### 3.2.2 High learning rates for very deep networks
