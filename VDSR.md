@@ -42,7 +42,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - adjustable clipping
 
 #### 3.2.4 Multi-scale
-
+- 
 ## 4. Understanding Properties
 (윤영빈)
 
