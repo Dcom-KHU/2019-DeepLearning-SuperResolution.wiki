@@ -29,7 +29,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
   - residual image r의 관계식 : r = y - x(대체로 r은 0이거나 작은 값)
   - loss function
   - residual image는 VDSR network의 loss layer에 반영됨
-    -
+    - ㅇ
 ## 4. Understanding Properties
 (윤영빈)
 
