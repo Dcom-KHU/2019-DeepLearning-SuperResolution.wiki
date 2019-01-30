@@ -38,7 +38,27 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 
 ## 2. Related Work
 (배준기)
-
+---
+- Comparing SRCNN with VDSR
+---
+### 2.1 Convolutional Network for Image SR
+#### For Training
+- SRCNN: directly models high-resolution images.
+- VDSR: directly models residual images.
+---
+#### Scale
+- SRCNN: is trained for a single scale factor and is supposed to work only with the specified scale.
+- VDSR: a single network to handle multiple scale.
+---
+#### Minor differences
+---
+###### Output size
+- SRCNN: the output size is smaller than the input size.
+- VDSR: the output size is equal to the input size.
+---
+###### Learning rate
+- SRCNN: uses different learning rates for different layers.(0.0001 for l1 l2, 0.00001 for l3)
+- VDSR: uses the same learning rates for all layers.
 ## 3. Proposed Method
 ### 3.1 Proposed Network
 ![constructure](https://user-images.githubusercontent.com/30404630/51880399-75473180-23ba-11e9-97c8-0a7868c11424.png)
