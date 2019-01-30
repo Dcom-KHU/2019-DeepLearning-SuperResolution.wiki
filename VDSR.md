@@ -123,7 +123,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 
 ### 3. Single Model for Multiple Scales
 ![fig5](https://postfiles.pstatic.net/MjAxOTAxMzBfMTE2/MDAxNTQ4ODM4OTY3Njkx.TUmH8PcuzIOO4MX97muLqT1uPwKV6Tza6P1KqIdjVswg.-7dQMfavC4yQntDpWdGmxuV-Js6DEbEAnPwtIqYwYqEg.PNG.nogadahalf12/1.png?type=w773)
-![else](http://signal.ee.psu.edu/research/DWSR_files/PSNRSSIM.png)
+![else](https://postfiles.pstatic.net/MjAxOTAxMzBfMTE2/MDAxNTQ4ODM5Njg5ODYw.pjZZ05t0IduqNyJ5RHs2ZQNCjb2x72XQkb7ygMLG5Mwg.WMHX94hkbtjhuMLrKc6K3o2A5Ug0D2G99hkd2JMlf_0g.PNG.nogadahalf12/1.png?type=w773)
 - 단일 scale factor를 학습한 모델은 다른 scale factor에 대해 좋은 성능을 보여주지 못했다
 - 복수의 scale factor를 학습한 모델의 경우, 단일 scale factor를 학습한 모델과 비교해 비슷하거나 높은 수준의 성능을 보여주었다
 - 또한, 더 큰 scale factor에 대해 단일 scale factor를 학습한 모델보다 더 좋은 성능을 보여주는 경향을 보였다
