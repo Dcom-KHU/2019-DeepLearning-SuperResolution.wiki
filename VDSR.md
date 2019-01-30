@@ -72,9 +72,9 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - 높은 learning rate(0.1)로 발생하는 문제를 adjustable gradient clipping을 통해 해결
 #### 3.2.3 Adjustable gradient clipping
 ![gradient clipping](https://user-images.githubusercontent.com/30404630/51880397-74ae9b00-23ba-11e9-8fc5-2fde56f4c3b7.png)
-- [gradient clipping](https://dhhwang89.tistory.com/90) : gradient의 최대 갯수를 제한하고, gradient가 최대치를 넘게되면 gradient의 크기를 재조정
+- [gradient clipping](https://dhhwang89.tistory.com/90) : gradient 수치를 일정 범위로 제한.[−𝜃,𝜃]
   - 문제 : 활성화 함수의 미분 값이 매우 클 경우 outfitting이 일어나 cost function 값이 매우 커질 수 있음 -> learning rate 줄임 -> 학습 속도 감소, local minima에 갇힐 가능성
-  - 해결 : gradient clipping 사용
+  - 부연설명 : gradient descent 함수가 back-propagation을 거쳐 함수의 미분 값이 여러번 곱해지게 되는데 1보다 작은 값이 곱해지면 vanishing(LSTM, GRU로 해결), 1보다 큰 값이 곱해지면 exploding gradient 문제가 발생(gradient clipping으로 해결)
 - adjustable gradient clipping : 학습 속도를 담금질할때 마다 gradient clipping을 조정
   - [−𝜃/𝛾,𝜃/𝛾] (𝛾 is current learning rate) -> learning rate 수치가 변경될때 마다 clipping 범위가 바뀜.
 #### 3.2.4 Multi-scale
@@ -84,6 +84,7 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - input patch size = receptive field size
 - mini-batch : 64 sub-image
 - MatConvNet package 사용
+- single-scale과 multi-scale의 비교는 4.3에!
 ## 4. Understanding Properties
 (윤영빈)
 
