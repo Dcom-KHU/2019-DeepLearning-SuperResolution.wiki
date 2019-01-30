@@ -107,7 +107,26 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 - single-scale과 multi-scale의 비교는 4.3에!
 ## 4. Understanding Properties
 (윤영빈)
+### 1.The Deeper, the Better
+- 모든 레이어에 대해 3*3 필터 사이즈 적용
+- 첫번째 레이어에서는 3*3의 receptive field size 적용, 이후의 레이어들에에는 (w+2)*(h+2)의 receptive field size 적용 -> 깊이와 receptive field size는 비례하도록 함
+- 인접한 픽셀이 더 많을수록 얻을 수 있는 정보가 늘어나므로, 더 큰 receptive field size에서 더 유용한 정보를 얻을 수 있음을 의미.
+![fig3](https://postfiles.pstatic.net/MjAxOTAxMzBfMTE3/MDAxNTQ4ODM4MjE3ODQ1.lXV7i7csGdxCyPfWBuRNSudsUhbXBCw6l7v3TTXjftcg.sCrdHlr8t6bIp4N2DGO3EB-XBKWPI24qZCGr9h3gsVkg.PNG.nogadahalf12/1.png?type=w773)
+- 추가로, 망이 깊을수록 SR performance가 높아짐을 실험적으로 증명했다 
 
+### 2. Residual-Learning
+![fig4](https://postfiles.pstatic.net/MjAxOTAxMzBfMjkz/MDAxNTQ4ODM4Mzk3NTc0.ngKbQSeWeT0AtV-Mx38hRIcB6GM6HZUafUhP94YMA1og.8Da7RZpExxOEU43CpWDJcHAxr9mvIIXj-DZNdks6Vkog.PNG.nogadahalf12/1.png?type=w773)
+- Residual을 학습하는 것은 이전에도 몇 번 사용되었지만, Deep-Learning 기반의 학습에서 사용되지는 않았다
+- 같은 조건의 망 두개를 두고, Residual을 학습하는 모델과 그렇지 않은 모델을 비교했을 때, Residual을 학습하는 쪽이 훨씬 더 빠르게 수렴하는 것을 알 수 있었다
+- 또한, 위 그래프에서 알 수 있듯 더 높은 Performance를 보여준다
+- 마지막으로, Learning Rate가 작을수록 수렴값에 도달하기 위한 시간이 오래 걸리고, 수렴값 또한 작았다
+
+### 3. Single Model for Multiple Scales
+![fig5](https://postfiles.pstatic.net/MjAxOTAxMzBfMTE2/MDAxNTQ4ODM4OTY3Njkx.TUmH8PcuzIOO4MX97muLqT1uPwKV6Tza6P1KqIdjVswg.-7dQMfavC4yQntDpWdGmxuV-Js6DEbEAnPwtIqYwYqEg.PNG.nogadahalf12/1.png?type=w773)
+![else](http://signal.ee.psu.edu/research/DWSR_files/PSNRSSIM.png)
+- 단일 scale factor를 학습한 모델은 다른 scale factor에 대해 좋은 성능을 보여주지 못했다
+- 복수의 scale factor를 학습한 모델의 경우, 단일 scale factor를 학습한 모델과 비교해 비슷하거나 높은 수준의 성능을 보여주었다
+- 또한, 더 큰 scale factor에 대해 단일 scale factor를 학습한 모델보다 더 좋은 성능을 보여주는 경향을 보였다
 ## 5. Experimental Result
 
 **Training dataset**
