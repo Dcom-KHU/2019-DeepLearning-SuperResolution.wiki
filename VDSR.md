@@ -22,7 +22,8 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
     - 네트워크가 단일 규모로만 작동한다.(각각의 layer는 자기의 역할이 특화되는 쪽으로 학습된다.)
  - VDSR은 매우 큰 이미지 영역에 적용할 수 있다.
  - upscale factor가 클 경우 작은 패치에 포함된 정보로는 복원하기에 충분하지 않다.
-    - VDSR은 큰 컨볼루션(receptive) 필터를 사용해서 큰 이미지의 지역성(context)을 고려한다.
+    - VDSR은 큰 Receptive 필드를 사용해서 큰 이미지의 지역성(context)을 고려한다.
+![Receptive Field](https://github.com/Dcom-KHU/2019-DeepLearning-SuperResolution/blob/master/images/receptive_field.JPG)
  - residual-learning: LR와 HR은 동일한 정보를 상당부분 공유하므로 그 차이를 학습하여 학습 속도를 높였다.
     - 학습속도가 SRCNN보다 104배 빠르다.
  - upscale factor에 종속적인 모델은 실제 사용자에게 비실용적이다.
