@@ -109,7 +109,74 @@ VDSR [paper](https://cv.snu.ac.kr/research/VDSR/)
 (윤영빈)
 
 ## 5. Experimental Result
-(정준현)
+
+**Training dataset**
+
+BSD(Berkeley Segmentation Dataset) 291를 training dataset으로 사용하였다.
+
+Data augmentation - roation, flip을 사용하였다.
+
+
+
+**Test dataset**
+
+4개의 test dataset을 사용하였다 .
+
+1. Set 5
+
+2. Set 14
+
+3. Urban100 - challenging한 image들이 많이 들어 있다.
+
+4. B100
+
+
+
+**Training parameters**
+
+depth 20
+
+batch size 64
+
+momentum 0.9
+
+weight decay 0.0001
+
+weight initialization: kaiming normalization
+
+(https://pytorch.org/docs/stable/_modules/torch/nn/init.html)
+
+
+
+* 80 epochs 만큼 Titan Z에서 4시간 동안 학습시켰다.(9960 iteration)
+
+* 초기 Learning rate는 0.1으로 설정되었고 20 epoch마다 0.1을 곱하였다.
+
+
+
+**BenchMark**
+
+Bench marking을 위해서, "Anchored neighborhood
+
+regression for fast example-based super-resolution"논문에서 소개한 framework를 사용하여 다른 methods와 비교하였다. 이 프레임 워크에서는 image를 bicubic interpolation을 적용 시켜주는 등의 작업을 해준다. 또한 image 가장자리의 픽셀들을 cropping 해준다.
+
+![](https://3.bp.blogspot.com/-IN_ILztRnxU/XFFix9zgDdI/AAAAAAAAAT4/aJa7YaiODSoAO-UVZKa3x_JyJMowcHbxQCK4BGAYYCw/s1600/Screenshot%2Bfrom%2B2019-01-30%2B17-39-27.png)
+
+
+
+
+
+ VDSR은 다른 모든 methods와 비교했을 때, PSNR 과 SSIM에 있어서 가장 높은 성능을 보였으며 inference time또한 제일 빨랐다.
+
+![](https://2.bp.blogspot.com/-zXUPUgJUtdA/XFFjVilwpiI/AAAAAAAAAUE/FKUPP9MmxvgKs7_Ft58QzPqOsSzZzi7DwCK4BGAYYCw/s1600/Screenshot%2Bfrom%2B2019-01-30%2B17-41-47.png)
+
+ 
+
+
+
+
+
+ 그림 6에서 보면, VDSR만이 중간의 선들을 명확히 복원 하였고 그림 7에서는 다른 method보다 윤곽이 깔끔하고 선명한 것을 볼 수 있다.
 
 ## 6. Conclusion
 (신은섭)
