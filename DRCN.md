@@ -34,6 +34,34 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 
 
 ## 4. Experiment Result
+### 4.1 training dataset
+- Set5
+- Set14
+- B100 
+- Urban100 (기존의 SR방법으로 좋은 결과를 얻지 못한 이미지들이 많음)
+
+### 4.2 training setup
+- 16번의 recursion 사용(input~output까지 20개의 convolution layer를 지나게 됨 -> embbeding *2 + inference + recursion * 16 + reconstruction)
+- momentum = 0.9 , weight decay = 0.0001 , 모든 weight layer에 대해 3*3필터256개 사용
+- recursive convolution의 경우 다음 계층의 같은 neural에 연결되는 경우를 제외하고는 weight를 0으로 설정
+- learning rate는 초기에는 0.01로 시작해서, 5번의 epoch동안 학습률에 진전이 없다면 10배로 줄어들고, 10^-6보다 작아지면 학습을 멈추도록 한다
+
+### 4.3 study of deep recursion
+![number of recursion](https://postfiles.pstatic.net/MjAxOTAyMTFfMjE1/MDAxNTQ5ODU2NDM4NzAx.OU2YVMHRiKw1UnPFHVUjsgCoiq9yQeWdwDGFTj4Gy70g.TQk0qhJSXpSLfxG092b2jGO4u0Ucu_AnIPzgU5SiwIsg.PNG.nogadahalf12/recur.png?type=w773)
+- 4개의 동일한 (ensemble의 가중치를 제외하고) 모델을 recursion 횟수만 달리하여 학습시킨 결과, recursion 횟수가 많을수록 PSNR이 높게 나왔음
+- 더 깊은 recursion과 큰 이미지 context, 비선형성을 통해 성능을 높일 수 있음
+
+![ensemble](https://postfiles.pstatic.net/MjAxOTAyMTFfMjU4/MDAxNTQ5ODU2OTMyNDIy.lydTojrl92p0Pr7fC5jmkCT74dx9lMoyxwmfepb7NHMg.l4oRalaQR1E0mFpR_BMpb4vH8Det4fnqGF-BsbNhNNwg.PNG.nogadahalf12/recur2.png?type=w773)
+- ensemble output이 높을수록 개별 이미지에 대한 결과가 좋아짐
+*(recursion이 많을수록 결과가 좋다고 했는데 왜 해당 그래프는 지속적으로 상승하는 모양이 아닐까?)
+
+### 4.4 comaprision of SOTA
+![comparison](https://postfiles.pstatic.net/MjAxOTAyMTFfMzAw/MDAxNTQ5ODU2NDM4Nzkx.VyJHxi5ZoBY4aPaAKQ2Fmhw_lK1Mb5axDd_XcvpL0acg.zh5PqP0mwRnBaNYS5mVnyyZd_ZtRKlgIMTYQRQ0c5qEg.PNG.nogadahalf12/ec8aa4ed81aceba6b0ec83b7-2017-06-08-ec98a4ed9b84-8-51-381.png?type=w773)
+- VDSR과 비교해 서로 비슷한 수준의 성능을 보여준다
+
+![comparison2](https://www.mmk.ei.tum.de/fileadmin/_processed_/csm_SRINC_Bild2_7317694800.png)
+- VDSR과 DRCN이 각각 (c)와 (d). 비슷비슷하다
+
 ## 5. Conclusion
 
 ## ETC
