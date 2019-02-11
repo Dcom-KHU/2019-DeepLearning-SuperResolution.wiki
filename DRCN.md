@@ -7,7 +7,7 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 - network의 depth를 늘리면서 생기는 문제
   - 1. convolutional layer의 필터가 1*1보다 큰 경우 : parameter수가 크게 증가
   - 2. pooling layer 사용 : pixel-wise information 손실 -> SR에서 사용안함.
-  - weight layer 증가 -> more parameter -> overfitting과 모델이 비대해지는 문제
+  -   weight layer 증가 -> more parameter -> overfitting과 모델이 비대해지는 문제
 - 위의 문제들을 DRCN으로 해결 ->
   - 1. 모든 recursion이 supervised : 모든 recursion 방법이 동일, 각각의 recursion이 다른 예측을 하는데 이를 모두 final result에 반영
   - 2. Skip-connection (VDSR과 동일) : recon net = recursive net + input 
