@@ -53,7 +53,7 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 
 ![ensemble](https://postfiles.pstatic.net/MjAxOTAyMTFfMjU4/MDAxNTQ5ODU2OTMyNDIy.lydTojrl92p0Pr7fC5jmkCT74dx9lMoyxwmfepb7NHMg.l4oRalaQR1E0mFpR_BMpb4vH8Det4fnqGF-BsbNhNNwg.PNG.nogadahalf12/recur2.png?type=w773)
 - ensemble output이 높을수록 개별 이미지에 대한 결과가 좋아짐
-*(recursion이 많을수록 결과가 좋다고 했는데 왜 해당 그래프는 지속적으로 상승하는 모양이 아닐까?)
+* (recursion이 많을수록 결과가 좋다고 했는데 왜 해당 그래프는 지속적으로 상승하는 모양이 아닐까?)
 
 ### 4.4 comaprision of SOTA
 ![comparison](https://postfiles.pstatic.net/MjAxOTAyMTFfMzAw/MDAxNTQ5ODU2NDM4Nzkx.VyJHxi5ZoBY4aPaAKQ2Fmhw_lK1Mb5axDd_XcvpL0acg.zh5PqP0mwRnBaNYS5mVnyyZd_ZtRKlgIMTYQRQ0c5qEg.PNG.nogadahalf12/ec8aa4ed81aceba6b0ec83b7-2017-06-08-ec98a4ed9b84-8-51-381.png?type=w773)
