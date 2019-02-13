@@ -70,8 +70,8 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 
 ![image](https://user-images.githubusercontent.com/6357456/52694363-c5beb180-2fac-11e9-95d2-319965df03a6.png)
 - 세타는 파라미터셋, y^(i)_d 는 d번째 리커젼에서의 출력이다.
-
 - 아웃풋의 Loss는 다음과 같다.
+
 ![image](https://user-images.githubusercontent.com/6357456/52694371-d2430a00-2fac-11e9-8c69-a2b101ab4fae.png)
 - 각 리커젼에서의 출력값에 웨이트를 곱한 값의 합과 최종 아웃풋간의 차이를 줄인다.
 
