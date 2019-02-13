@@ -17,19 +17,7 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
   - 2. Skip-connection (VDSR과 동일) : recon net = recursive net + input
 ---
 ## 2. Related Work
----
-### 2.1 Single-Image Super-Resolution
----
-- 다양한 방법이 있지만 SRCNN이 보여준 CNN의 end-to-end 학습이 정말 대단했음
-- SRCNN을 더 발전시키려고 층을 더 깊이 쌓고자 했으나 모델이 너무 커져버림(매개변수가 많아지고, 모델이 커지면 커질수록 데이터가 많이 필요하므로 오버피팅의 우려가 있음)
-- 제한된 크기에서 깊은 모델을 구현하고자 함, 재귀적으로 receptive field를 확장하기 때문에 모델 크기가 늘어나지 않음 
----
-### 2.2 Recursive Neural Network in Computer Vision
----
-- Socher et al.이 적용을 해보았으나, 입력의 차원이 출력의 차원보다 두 배나 컸고(Dimension Reduction이 발생) recursive convolution이 단 두 번만 적용되었다. SR은 full-size 영상을 예측해야 하므로, dimension reduction은 용납될 수 없다.
-- Eigen et al.은 dimension reduction을 해결했다. 하지만 overfitting에 의해 좋은 성과를 거두지 못했다. overfitting을 해결하기 위해 Liang and Hu는 모든 unfolded layers에 feed-forward input을 가진 recurrent layer를 사용했다. 결과는 좋았다.
-- 본 논문이 제시하는 모델은 convolution을 사용하는 recursive와 recurrent layer로 이루어져있다는 점에서 상위 두 개의 모델과 닮아있다. 더 깊이 쌓고 같은 convolution을 수행하는데도 성능이 좋게 나온다.
----
+
 
 ## 3. Proposed Method
 ### 3.1 Basic Model
