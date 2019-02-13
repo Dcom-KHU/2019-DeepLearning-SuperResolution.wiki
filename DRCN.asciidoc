@@ -1,4 +1,4 @@
-DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
+DRCN ![paper](https://cv.snu.ac.kr/research/DRCN/)
 ## 0. Abstract
 - SR을 위한 새 아키텍쳐인 Deeply-recursive convolutional network (DRCN)을 소개
 - 새로운 Convolution 연산을 수행하기 위해 필요한 추가적인 파라미터 없이 성능을 향상시킴.
