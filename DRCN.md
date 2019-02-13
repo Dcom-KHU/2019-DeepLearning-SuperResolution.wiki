@@ -61,6 +61,16 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 * 중간 예측 값 yd = f3(x, g(d)(f1(x)))
     * f3(x,Hd) = x + f3(Hd) 으로 동작해도 충분한 목적을 달성함
 
+### 3.3 Training
+#### Objective
+- 기존의 SR은 L2 loss를 사용.
+- recursive-supervisiong을 위해서는 D+1개의 목적함수를 최소화 해아함.
+  - D: 각 recursion의 출력
+  - 1: 최종 output
+
+![image](https://user-images.githubusercontent.com/6357456/52694363-c5beb180-2fac-11e9-95d2-319965df03a6.png)
+![image](https://user-images.githubusercontent.com/6357456/52694371-d2430a00-2fac-11e9-8c69-a2b101ab4fae.png)
+![image](https://user-images.githubusercontent.com/6357456/52694377-dbcc7200-2fac-11e9-9d97-b783aff40453.png)
 
 ## 4. Experiment Result
 ### 4.1 training dataset
