@@ -69,8 +69,20 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
   - 1: 최종 output
 
 ![image](https://user-images.githubusercontent.com/6357456/52694363-c5beb180-2fac-11e9-95d2-319965df03a6.png)
+- 세타는 파라미터셋, y^(i)_d 는 d번째 리커젼에서의 출력이다.
+
+- 아웃풋의 Loss는 다음과 같다.
 ![image](https://user-images.githubusercontent.com/6357456/52694371-d2430a00-2fac-11e9-8c69-a2b101ab4fae.png)
+- 각 리커젼에서의 출력값에 웨이트를 곱한 값의 합과 최종 아웃풋간의 차이를 줄인다.
+
 ![image](https://user-images.githubusercontent.com/6357456/52694377-dbcc7200-2fac-11e9-9d97-b783aff40453.png)
+- 최종적으로 파라미터를 sparse하게 만들어 주기위해 L2 regulaization을 걸어준다.
+- 여기서 알파(a)는 최종결과와 중간결과간의 중요성을 나타낸다. 알파가 크면 중간결과가 중요하고, 작으면 최종결과가 중요한것이다. 
+- 알파값이 커야 학습이 안정적으로 진행되며 리커젼이 쉽게 수렴한다. 
+- 알파값을 학습을 하면서 줄여가면 최종결과물이 더 좋아진다.
+- 베타(b)값은 가중치 감쇠 상수값이다.
+
+- mini-batch gradient descent 방식을 사용하였다.
 
 ## 4. Experiment Result
 ### 4.1 training dataset
