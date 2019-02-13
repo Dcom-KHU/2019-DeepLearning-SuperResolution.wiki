@@ -15,6 +15,7 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 - 위의 문제들을 DRCN으로 해결
   - 1. 모든 recursion이 supervised : 모든 recursion 방법이 동일, 각각의 recursion이 다른 예측을 하는데 이를 모두 final result에 반영
   - 2. Skip-connection (VDSR과 동일) : recon net = recursive net + input
+---
 ## 2. Related Work
 ---
 ### 2.1 Single-Image Super-Resolution
