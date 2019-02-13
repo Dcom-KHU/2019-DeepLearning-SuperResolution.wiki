@@ -1,9 +1,11 @@
 DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
+
 ## 0. Abstract
 - SR을 위한 새 아키텍쳐인 Deeply-recursive convolutional network (DRCN)을 소개
 - 새로운 Convolution 연산을 수행하기 위해 필요한 추가적인 파라미터 없이 성능을 향상시킴.
 - 기존의 Gradient Descent 방법으로는 그라디언트 베니싱/익스플로딩이 발생하여 학습이 불가능함. 
   - 2가지 추가 방법을 제안: recursive-supervision and skip-connection.
+
 ## 1. Introduction
 - Image Super resolution에서 CNN의 receptive field는 맥락정보의 양을 결정
 - SR문제에서 주변 픽셀 정보를 많이 수집하고 분석하는 것은 다운 샘플링 된 이미지의 단서를 많이 얻는 것
@@ -15,11 +17,9 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 - 위의 문제들을 DRCN으로 해결
   - 1. 모든 recursion이 supervised : 모든 recursion 방법이 동일, 각각의 recursion이 다른 예측을 하는데 이를 모두 final result에 반영
   - 2. Skip-connection (VDSR과 동일) : recon net = recursive net + input
----
+
 ## 2. Related Work
----
 ### 2.1 Single-Image Super-Resolution
----
 - 다양한 방법이 있지만 SRCNN이 보여준 CNN의 end-to-end 학습이 정말 대단했음
 - SRCNN을 더 발전시키려고 층을 더 깊이 쌓고자 했으나 모델이 너무 커져버림(매개변수가 많아지고, 모델이 커지면 커질수록 데이터가 많이 필요하므로 오버피팅의 우려가 있음)
 - 제한된 크기에서 깊은 모델을 구현하고자 함, 재귀적으로 receptive field를 확장하기 때문에 모델 크기가 늘어나지 않음 
