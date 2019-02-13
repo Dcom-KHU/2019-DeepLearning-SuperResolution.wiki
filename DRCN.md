@@ -115,4 +115,12 @@ DRCN [paper](https://cv.snu.ac.kr/research/DRCN/)
 
 ## 5. Conclusion
 
+
+SR에서의 Deeply Recursive Convolutional Network를 제안.
+1. recusrive inference layer에서 weight를 재사용하여 parameter efficient하게 하였고 large image context를 고려할 수 있게 하였다.
+2. Training의 어려움을 극복하기 위해, recursive-supervision과 skip connection을 사용하였다. 
+결과적으로 위의 네트워크를 이용하여 기존의 methods 성능보다 훨씬 뛰어넘었다.
+향후에는 Recursive layer의 depth를 더 늘려서 더 큰 receptive field를 고려할 수 있도록 하는 연구도 진행될 수 있겠으며 image denoising과 같은 분야에도 위의 네트워크의 컨셉을 도입할 수 있을 것으로 기대된다.
+
+
 ## ETC
